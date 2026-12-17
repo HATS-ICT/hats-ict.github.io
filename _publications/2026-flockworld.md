@@ -5,10 +5,10 @@ venue: "Creative AI Track, Conference on Neural Information Processing Systems"
 venueshort: "Creative AI @ NeurIPS 2026"
 year: 2026
 date: 2026-10-14
-thumbnail: /assets/images/empty-paper.webp
+thumbnail: /assets/images/work/flockworld.webp
 pdf: "https://arxiv.org/pdf/2610.34564"
 arxiv: "https://arxiv.org/abs/2610.34564"
-code: 
+code: "https://github.com/wangyz1999/flockworld"
 dataset: 
 website: 
 slides: 
