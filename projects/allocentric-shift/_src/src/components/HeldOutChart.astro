@@ -1,0 +1,69 @@
+---
+// Finding 2: match-held-out arms, other-player macro-AUROC x100 (Appendix L, Tables 30-31).
+import { HELD_OUT_ARMS } from "../data/paper";
+import { COLORS, linear, ticks } from "../lib/viz";
+
+// Two layouts of the same data: a wide one with a label gutter, and a compact one for narrow
+// screens that puts each label above its row so text stays legible at phone widths.
+const LAYOUTS = [
+  { id: "wide", cls: "hidden sm:block", W: 560, rowH: 42, M: { l: 210, r: 58, t: 12, b: 34 }, stacked: false },
+  { id: "compact", cls: "block sm:hidden", W: 360, rowH: 60, M: { l: 6, r: 52, t: 4, b: 34 }, stacked: true },
+].map((L) => {
+  const H = L.M.t + L.rowH * HELD_OUT_ARMS.length + L.M.b;
+  return { ...L, H, x: linear([69, 74], [L.M.l, L.W - L.M.r]) };
+});
+const tickVals = ticks(69, 74, 1);
+const synced = new Set(["synchronized", "synchronized-size-matched"]);
+---
+
+<figure>
+  {LAYOUTS.map(({ cls, W, H, M, rowH, x, stacked }) => (
+  <svg class={`viz ${cls} h-auto w-full overflow-visible`} viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Held-out other-player AUROC by positive-pair definition">
+    {tickVals.map((t) => (
+      <g>
+        <line class="grid-line" x1={x(t)} x2={x(t)} y1={M.t} y2={H - M.b} />
+        <text x={x(t)} y={H - M.b + 18} font-size="12" text-anchor="middle" style="font-variant-numeric: tabular-nums">{t}</text>
+      </g>
+    ))}
+    <line class="axis-line" x1={M.l} x2={W - M.r} y1={H - M.b} y2={H - M.b} />
+    <text x={W - M.r} y={H} font-size="11.5" text-anchor="end">Other-player macro-AUROC (×100)</text>
+    {HELD_OUT_ARMS.map((a, i) => {
+      const top = M.t + rowH * i;
+      const y = stacked ? top + rowH - 18 : top + rowH / 2;
+      const on = synced.has(a.key);
+      const color = on ? COLORS.mark : COLORS.base;
+      const seedNote = a.seeds.length ? `seeds ${a.seeds.map((s) => s.toFixed(2)).join(", ")}` : "";
+      return (
+        <g
+          class="row"
+          tabindex="0"
+          role="img"
+          aria-label={`${a.label} (${a.detail}): ${a.mean.toFixed(2)}${seedNote ? `, ${seedNote}` : ""}`}
+          data-tip-title={a.label}
+          data-tip-rows={JSON.stringify([
+            [a.mean.toFixed(2), a.key === "frozen" ? "Frozen encoder" : a.key === "synchronized-size-matched" ? "Mean over seeds 1-3" : "Mean over seeds 1-5", color],
+            ...(a.seeds.length ? [[a.seeds.map((s) => s.toFixed(2)).join(" \u00b7 "), "Seeds 1-5", ""]] : []),
+            [a.detail, "Positives", ""],
+          ])}
+        >
+          <rect class="hit" x="0" y={top} width={W} height={rowH} />
+          {stacked ? (
+            <text x={M.l} y={top + 18} font-size="13" font-weight={on ? 600 : 500} style={`fill:${COLORS.ink}`}>{a.label}</text>
+          ) : (
+            <Fragment>
+              <text x="0" y={y - 2} font-size="13.5" font-weight={on ? 600 : 500} style={`fill:${COLORS.ink}`}>{a.label}</text>
+              <text x="0" y={y + 13} font-size="11.5">{a.detail}</text>
+            </Fragment>
+          )}
+          {a.seeds.map((s) => (
+            <circle cx={x(s)} cy={y} r="3.5" fill="#fff" stroke={on ? COLORS.markSoft : COLORS.baseSoft} stroke-width="1.5" />
+          ))}
+          <circle cx={x(a.mean)} cy={y} r="6" fill={color} stroke="#fff" stroke-width="2" />
+          <text x={W - M.r + 12} y={y + 4.5} font-size="13.5" font-weight={on ? 600 : 400} style={`fill:${COLORS.ink}; font-variant-numeric: tabular-nums`}>{a.mean.toFixed(2)}</text>
+        </g>
+      );
+    })}
+  </svg>
+  ))}
+  <figcaption class="note">Dots show means. Rings show individual seeds where available.</figcaption>
+</figure>

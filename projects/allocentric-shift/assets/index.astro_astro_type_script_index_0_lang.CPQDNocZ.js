@@ -1,0 +1,1 @@
+var e=document.querySelector(`#vizdoom video`),t=!window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;new IntersectionObserver(([n])=>{n.isIntersecting?t&&e.play().catch(()=>{}):e.currentTime>0&&(t=!e.paused,e.pause())}).observe(e);

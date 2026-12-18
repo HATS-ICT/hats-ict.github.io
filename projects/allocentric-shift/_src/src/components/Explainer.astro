@@ -1,0 +1,38 @@
+---
+// Explainer slot (212.5 s). Driven by EXPLAINER in src/config.ts: it renders the <video> once
+// ../media/explainer.mp4 exists at build time, and stays hidden until then.
+import { EXPLAINER, explainerState } from "../config";
+
+const state = explainerState();
+---
+
+{state.video && (
+  <section class="mx-auto max-w-4xl pb-8" aria-label="Explainer video">
+    <video
+      class="aspect-video w-full bg-ink object-contain"
+      width="1920"
+      height="1080"
+      aria-label="The Allocentric Shift in 3 minutes and 33 seconds"
+      aria-describedby="explainer-description"
+      controls
+      preload="none"
+      playsinline
+      poster={state.poster ? EXPLAINER.poster : undefined}
+    >
+      <source src={EXPLAINER.src} type="video/mp4" />
+      {state.captions && <track kind="captions" srclang="en" label="English" src={EXPLAINER.captions} default />}
+      <a href={EXPLAINER.src}>Download the explainer video (MP4)</a>.
+    </video>
+    <p id="explainer-description" class="sr-only">
+      What self-supervised objective lets models learn from synchronized multi-ego video at scale?
+      The video explains how CECL adapts SigLIP’s loss to clips from the X-EGO-CS Dataset.
+      Game logs provide labels for a 33-task benchmark. A map of Mirage shows the observer in Underpass
+      and four teammates split between bombsites A and B.
+      Other-player location predictions improve in all 32 comparisons, while estimates of the observer’s speed worsen.
+      The experiments cover pairing, synchronization, distance and language concept drift.
+      A ViZDoom experiment shows improved sample efficiency at five million frames.
+      The soundtrack contains music and sound effects.
+      The closing links are also available above the video.
+    </p>
+  </section>
+)}

@@ -1,0 +1,41 @@
+---
+interface Props {
+  entry: string;
+  name: string;
+}
+const { entry, name } = Astro.props;
+---
+
+<div class="relative text-ink" data-bibtex>
+  <pre class="overflow-x-auto pt-3 font-mono text-[12.5px] leading-relaxed whitespace-pre-wrap break-words sm:text-[13px]"><code>{entry}</code></pre>
+  <button type="button" aria-label={`Copy BibTeX for ${name}`} class="absolute -top-8 right-0 inline-flex cursor-pointer items-center gap-2 py-1 text-sm font-medium text-accent hover:underline" data-copy>
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" fill="none" stroke="currentColor" /><path d="M1.5 8.5 V1.5 H8.5" fill="none" stroke="currentColor" /></svg>
+    <span data-label>Copy</span>
+  </button>
+  <p class="sr-only" aria-live="polite" data-status></p>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-bibtex]")) {
+    const btn = root.querySelector<HTMLButtonElement>("[data-copy]")!;
+    const label = btn.querySelector("[data-label]")!;
+    const status = root.querySelector("[data-status]")!;
+    const text = root.querySelector("code")!.textContent ?? "";
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        label.textContent = "Copied";
+        status.textContent = "BibTeX copied to the clipboard.";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(root.querySelector("code")!);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+        label.textContent = "Selected";
+        status.textContent = "BibTeX selected. Press Ctrl+C or Command+C to copy.";
+      }
+      setTimeout(() => (label.textContent = "Copy"), 2000);
+    });
+  }
+</script>

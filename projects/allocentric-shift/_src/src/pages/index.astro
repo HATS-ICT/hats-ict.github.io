@@ -1,0 +1,370 @@
+---
+import "../styles/global.css";
+import { Code } from "astro:components";
+import bodyFont from "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import displayFont from "../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
+import {
+  ARXIV_ID,
+  AUTHORS,
+  BIBTEX,
+  DESCRIPTION,
+  FULL_TITLE,
+  LINKS,
+  MEDIA,
+  PAGE_URL,
+  PRIOR_WORK,
+  SITE_ORIGIN,
+  SUBTITLE,
+  TITLE,
+} from "../config";
+import { STATS } from "../data/paper";
+import { tex } from "../lib/math";
+import AlignmentMatrix from "../components/AlignmentMatrix.astro";
+import Benchmark from "../components/Benchmark.astro";
+import BibTeX from "../components/BibTeX.astro";
+import DoomChart from "../components/DoomChart.astro";
+import Explainer from "../components/Explainer.astro";
+import Finding from "../components/Finding.astro";
+import HeldOutChart from "../components/HeldOutChart.astro";
+import ShiftChart from "../components/ShiftChart.astro";
+import TenViews from "../components/TenViews.astro";
+import Tooltip from "../components/Tooltip.astro";
+
+const LOSS = tex(
+  String.raw`\mathcal{L}_{\mathrm{CECL}} = -\frac{1}{N}\sum_{i=1}^{N}\sum_{j\neq i}\log\sigma\!\left[\,m_{ij}\left(e^{a}\,u_i^{\top}u_j+b\right)\right]`,
+  "L CECL equals minus one over N, times the sum over i from 1 to N and over j not equal to i, of log sigma of m i j times the quantity e to the a times u i transpose u j, plus b.",
+  true,
+);
+const LOSS_CODE = `def cecl_loss(z, group, log_scale, bias):
+    z = F.normalize(z, dim=-1)
+    scores = log_scale.exp() * (z @ z.T) + bias
+    same = group[:, None] == group
+    sign = 2 * same.float() - 1
+    loss = -F.logsigmoid(sign * scores)
+    loss.fill_diagonal_(0)
+    return loss.sum() / len(z)`;
+
+const OG_IMAGE = `${SITE_ORIGIN}${MEDIA}/og.png`;
+const RESOURCES = [
+  { href: LINKS.code, label: "Code", title: "CECL codebase on GitHub" },
+  { href: LINKS.dataset, label: "X-EGO-CS Dataset", title: "X-EGO-CS Dataset on Hugging Face" },
+  { href: LINKS.pipeline, label: "Dataset Pipeline Code", title: "Multi-ego recording pipeline on GitHub" },
+  { href: LINKS.doom, label: "Doom Code", title: "X-Ego-DOOM codebase on GitHub" },
+];
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  name: FULL_TITLE,
+  headline: FULL_TITLE,
+  description: DESCRIPTION,
+  url: PAGE_URL,
+  image: OG_IMAGE,
+  author: AUTHORS.map((a) => ({
+    "@type": "Person",
+    name: a.name,
+    affiliation: { "@type": "Organization", name: "University of Southern California" },
+  })),
+  inLanguage: "en",
+  ...(ARXIV_ID
+    ? {
+        identifier: [{ "@type": "PropertyValue", propertyID: "arXiv", value: ARXIV_ID }],
+        sameAs: `https://arxiv.org/abs/${ARXIV_ID}`,
+      }
+    : {}),
+  keywords: [
+    "allocentric awareness",
+    "cross-ego contrastive learning",
+    "multi-agent perception",
+    "egocentric video",
+    "representation learning",
+    "human-agent teaming",
+    "Counter-Strike 2",
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{FULL_TITLE} | ICLR 2027</title>
+    <meta name="description" content={DESCRIPTION} />
+    <meta name="author" content="Yunzhe Wang, Soham Hans, Volkan Ustun" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#081423" />
+    <link rel="canonical" href={PAGE_URL} />
+    <link rel="icon" type="image/svg+xml" href={`${MEDIA}/mark.svg`} />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content={TITLE} />
+    <meta property="og:title" content={FULL_TITLE} />
+    <meta property="og:description" content={DESCRIPTION} />
+    <meta property="og:url" content={PAGE_URL} />
+    <meta property="og:image" content={OG_IMAGE} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Allocentric Shift, ICLR 2027. Ten synchronized egocentric recordings of one Counter-Strike 2 round." />
+    <meta property="article:author" content="Yunzhe Wang" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={FULL_TITLE} />
+    <meta name="twitter:description" content={DESCRIPTION} />
+    <meta name="twitter:image" content={OG_IMAGE} />
+    <meta name="twitter:image:alt" content="The Allocentric Shift, ICLR 2027. Ten synchronized egocentric recordings of one Counter-Strike 2 round." />
+
+    <meta name="citation_title" content={FULL_TITLE} />
+    {AUTHORS.map((a) => <meta name="citation_author" content={a.name} />)}
+    <meta name="citation_conference_title" content="International Conference on Learning Representations (ICLR)" />
+    <meta name="citation_publication_date" content="2027" />
+    {ARXIV_ID && <meta name="citation_pdf_url" content={`https://arxiv.org/pdf/${ARXIV_ID}`} />}
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <meta name="x-jekyll-include" content="google-analytics.html" />
+  </head>
+  <body class="min-h-screen">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[70] focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-white">Skip to content</a>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-intro">
+          <div class="venue">
+            {[0, 1].map((side) => (
+              <Fragment>
+                {side === 1 && <span>ICLR 2027</span>}
+                <svg width="22" height="32" viewBox="0 0 22 32" fill="currentColor" aria-hidden="true">
+                  <path d="M20 30C7 26 2 13 10 4" stroke="currentColor" fill="none" />
+                  <path d="M8 8Q8 2 15 0Q14 6 8 8M7 14Q2 11 4 5Q8 9 7 14M7 14Q7 9 13 8Q12 13 7 14M8 20Q2 18 1 12Q7 15 8 20M8 20Q7 15 12 13Q13 18 8 20M12 25Q5 25 2 19Q10 21 12 25M12 25Q9 21 13 18Q16 22 12 25M18 29Q11 31 7 26Q13 26 18 29M18 29Q13 26 16 22Q20 25 18 29"/>
+                </svg>
+              </Fragment>
+            ))}
+          </div>
+          <h1 id="title">The Allocentric <span>Shift</span></h1>
+          <p class="subtitle">{SUBTITLE}</p>
+          <ul class="authors" aria-label="Authors">
+            {AUTHORS.map((a) => (
+              <li>
+                <a href={a.url}>
+                  <img src={a.photo} alt="" width="36" height="36" decoding="async" />
+                  {a.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="affiliation">University of Southern California</p>
+          <div class="actions">
+            {LINKS.paper && <a href={LINKS.paper} class="btn">Paper</a>}
+            {RESOURCES.map(({ href, title, label }) => (
+              <a href={href} class="btn" title={title}>
+                {href === LINKS.dataset ? (
+                  <img src={`${MEDIA}/hf-logo.svg`} alt="" width="25" height="25" class="bg-transparent" />
+                ) : (
+                  <svg width="21" height="21" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>
+                )}
+                {label}
+              </a>
+            ))}
+          </div>
+        </div>
+        <Explainer />
+      </section>
+
+      <div class="paper">
+        <div id="overview" class="overview-lead">
+          <p>Several teammates can record the same play with wearable cameras. Delivery robots and
+            self-driving cars can record the same crossing. When each agent records its own first-person
+            perspective and the recordings line up in time, the result is <em>synchronized multi-ego video</em>.</p>
+          <p><strong>As these recordings become more abundant, what self-supervised objective
+            lets a model learn from them without action labels?</strong></p>
+          <p>“To my right” describes a position in an <em>egocentric</em> reference frame. It depends on where
+            I stand and which way I face. <em>Allocentric awareness</em> means tracking where objects are
+            relative to landmarks or one another. “Beside the crates” still describes the same place when I turn around.</p>
+          <p>In this study, we test whether a model can infer other players’ locations on a shared map
+            from one egocentric clip. During training, team membership and timing supply the learning signal.</p>
+        </div>
+
+        <section aria-labelledby="setup">
+          <div class="dataset-heading">
+            <h2 id="setup">X-EGO-CS Dataset</h2>
+            <ul aria-label="Dataset statistics">
+              {STATS.map((s) => <li><strong>{s.value}</strong> {s.unit}</li>)}
+            </ul>
+          </div>
+          <p class="mb-4">We synchronized recordings from up to ten players per Counter-Strike 2 round.
+            Each row below shows one team.</p>
+          <TenViews />
+        </section>
+
+        <section aria-labelledby="method" class="method">
+          <div class="min-w-0">
+            <h2 id="method">Cross-Ego Contrastive Learning</h2>
+            <p>
+              A shared encoder and projection head map each five-second clip to a normalized embedding.
+              We adapted the pairwise sigmoid loss from <a class="text-link" href="https://arxiv.org/abs/2303.15343">SigLIP (Zhai et al., 2023)</a>
+              to pairs of video clips. Cross-Ego Contrastive Learning (CECL) brings teammates’ embeddings
+              closer together when their clips capture the same moment in a round. Clips from opposing
+              teams, different times or different rounds form negative pairs.
+              <a class="text-link" href={`${MEDIA}/overview-2400.webp`}>Method diagram ↗</a>
+            </p>
+            <h3>Pairwise sigmoid loss</h3>
+            <div class="overflow-x-auto py-3 text-[.83em]" set:html={LOSS} />
+            <p class="note">Synchronized teammates get a label of +1. All other distinct pairs get −1.
+              The model learns the scale and bias. The loss excludes self-pairs and divides the sum by the number of clips.</p>
+            <details>
+              <summary>PyTorch implementation</summary>
+              <div class="loss">
+                <Code code={LOSS_CODE} lang="python" theme="github-light" />
+              </div>
+              <p class="note"><code>group</code> identifies a team at one instant in a round.
+                <code>F</code> is <code>torch.nn.functional</code>.</p>
+            </details>
+          </div>
+          <AlignmentMatrix />
+        </section>
+
+        <Benchmark />
+
+        <section aria-labelledby="findings">
+          <h2 id="findings">Results</h2>
+          <div id="f-shift">
+            <h3>Self vs. other</h3>
+            <p>After alignment, linear probes predicted other players’ current and future locations more accurately,
+              but estimated the observer’s own speed less accurately. We call this trade-off the <em>allocentric shift</em>.</p>
+            <ShiftChart />
+          </div>
+          <div class="results">
+            <Finding id="f-shared" title="Which pairs teach the most?">
+              <p>On nine held-out matches, pairing two augmentations of one clip raised SigLIP2’s location AUROC from 0.694 to 0.700.
+                Pairing players from different rounds who shared the same side and round phase raised AUROC to 0.723. <strong>Synchronized teammates scored highest at 0.735.</strong></p>
+              <HeldOutChart />
+              <p class="note">The text reports Table 4. The chart shows the repeated experiments in Appendix L.</p>
+            </Finding>
+
+            <Finding id="f-timing" title="Does synchronization matter?">
+              <p>Shifting one teammate’s clip by 10–20 seconds reduced the gain, even within the same round.
+                Location predictions were most accurate when the clips captured <strong>the same moment</strong>.</p>
+              <table class="study">
+                <caption>Other-player location on held-out matches</caption>
+                <thead><tr><th scope="col">Timing</th><th scope="col">AUROC</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">10–20 seconds apart</th><td>0.709</td></tr>
+                  <tr><th scope="row">Same moment</th><td><strong>0.734</strong></td></tr>
+                </tbody>
+              </table>
+              <p class="note">Both conditions used the same number of clips per group to isolate the effect of timing.</p>
+            </Finding>
+
+            <Finding id="f-matched" title="Same region task, different player">
+              <p>Every player’s location test used the same clips and the same 23 regions. AUROC rose from
+                0.653 to <strong>0.708 for a teammate</strong> and from 0.642 to <strong>0.695 for an opponent</strong>.
+                Self-location barely changed, from 0.934 to 0.932.</p>
+            </Finding>
+
+            <Finding id="f-shortcuts" title="When players change regions">
+              <p>Even when opponents moved to entirely new regions, five-second location forecasts improved in
+                <strong>all five map and encoder combinations</strong>. Gains also persisted for bomb status and player counts
+                after excluding clips that showed a bomb plant or a death.</p>
+            </Finding>
+
+            <Finding id="f-distance" title="Distant teammates still align">
+              <p>For teammates over 1,500 game units apart, similarity AUROC rose from <strong>0.41 to 0.70</strong>
+                against clips matched on side and round phase. Shifting one clip by about 27 seconds brought the score back to chance.</p>
+              <img
+                src={`${MEDIA}/teammate-similarity.svg`}
+                width="652"
+                height="240"
+                loading="lazy"
+                decoding="async"
+                class="h-auto w-full bg-white"
+                alt="Two line charts. Left: teammate similarity rank against distance between teammates. The unadapted encoder falls from about 0.89 for nearby pairs to about 0.38 at 1,500 units and stays near 0.43 beyond, while CECL falls from about 0.94 to about 0.70 and stays there. Right: for teammates more than 1,500 units apart, CECL similarity falls from about 0.71 at zero offset to below 0.5 at large offsets, while the unadapted encoder stays near 0.42 at every offset."
+              />
+            </Finding>
+
+            <Finding id="f-concepts" title="Language concepts shift toward teammates">
+              <p>We aligned SigLIP2 without text and then tested 250 phrases using 43 prompt templates on three maps.
+                Examples included “gameplay showing quick movement” and “gameplay showing teammates regrouping”.</p>
+              <p>After adjustment for initial rank, self-focused phrases <strong>fell 20.7 places</strong> on average.
+                Teammate phrases <strong>rose 15.6 places</strong> on average.</p>
+              <img
+                src={`${MEDIA}/concept-ranks.svg`}
+                width="528"
+                height="154"
+                loading="lazy"
+                decoding="async"
+                class="h-auto w-full bg-white"
+                alt="Two interval plots of the rise in relative similarity rank for five phrase groups. Before rank control, Self falls by about 30 ranks and Teammate rises by about 25, with smaller changes for Enemy, Global and Spatial. After baseline-rank control, Self falls by about 21 ranks and Teammate rises by about 16."
+              />
+            </Finding>
+
+            <Finding id="f-maps" title="The trade-off recurs on three maps">
+              <p>On Dust2, Inferno and Mirage, SigLIP2 improved teammate and opponent localization while losing accuracy on self-motion.</p>
+              <table class="study">
+                <caption>Change after CECL, in points (×100)</caption>
+                <thead><tr><th scope="col">Target</th><th scope="col">Dust2</th><th scope="col">Inferno</th><th scope="col">Mirage</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Teammate F1</th><td>+5.0</td><td>+3.7</td><td>+10.3</td></tr>
+                  <tr><th scope="row">Opponent F1</th><td>+6.3</td><td>+4.8</td><td>+10.5</td></tr>
+                  <tr><th scope="row">Self speed R²</th><td>−16.9</td><td>−26.2</td><td>−17.2</td></tr>
+                </tbody>
+              </table>
+              <p class="note">Table 2 reports macro-F1 for location and R² for speed in the three-map experiment.</p>
+            </Finding>
+
+            <Finding id="f-control" title="Sample efficiency in ViZDoom">
+              <p>In <a class="text-link" href="#vizdoom">Remedy Rush</a>, two agents earn a bonus for collecting armor together.
+                Each receives only its own egocentric observation. After five million frames, adding CECL raised MAPPO’s normalized return
+                from <strong>0.565 to 0.734</strong>. Higher return at the same training budget indicates better sample efficiency.</p>
+              <DoomChart />
+            </Finding>
+          </div>
+
+          <figure id="vizdoom" class="mt-6">
+            <video
+              class="h-auto w-full"
+              width="1184" height="320"
+              muted loop playsinline controls preload="none"
+              poster={`${MEDIA}/vizdoom-poster.webp`}
+              aria-label="ViZDoom environment demo"
+              aria-describedby="vizdoom-caption"
+            >
+              <source src={`${MEDIA}/vizdoom.mp4`} type="video/mp4" />
+              <a href={`${MEDIA}/vizdoom.webp`}>View a still of the ViZDoom environment</a>
+            </video>
+            <figcaption id="vizdoom-caption" class="mt-2 text-[.83rem] text-slate-600">
+              ViZDoom · Two egocentric recordings with both players’ paths on the map at right.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section aria-labelledby="cite">
+          <h2 id="cite">BibTeX</h2>
+          <BibTeX entry={BIBTEX} name={TITLE} />
+          <h3 class="mt-6">Prior work</h3>
+          {PRIOR_WORK.map(({ name, venue, entry }) => (
+            <details class="citation">
+              <summary>{name} <span>{venue}</span></summary>
+              <BibTeX entry={entry} name={name} />
+            </details>
+          ))}
+        </section>
+      </div>
+    </main>
+
+    <Tooltip />
+    <script>
+      const demo = document.querySelector<HTMLVideoElement>("#vizdoom video")!;
+      let resume = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          if (resume) demo.play().catch(() => {}); // Native controls remain available.
+        } else if (demo.currentTime > 0) {
+          resume = !demo.paused;
+          demo.pause();
+        }
+      }).observe(demo);
+    </script>
+  </body>
+</html>

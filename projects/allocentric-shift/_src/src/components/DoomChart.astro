@@ -1,0 +1,51 @@
+---
+// ViZDoom Remedy Rush, normalized return at the early checkpoint (Table 6, Appendix K).
+import { VIZDOOM } from "../data/paper";
+import { COLORS, linear, ticks } from "../lib/viz";
+
+const { budget, rows } = VIZDOOM.find((group) => group.budget === "5M frames")!;
+const W = 560;
+const rowH = 42;
+const M = { l: 200, r: 62, t: 8, b: 42 };
+const H = M.t + rowH * rows.length + M.b;
+const x = linear([0.5, 0.8], [M.l, W - M.r]);
+const tickVals = ticks(0.5, 0.8, 0.1);
+---
+
+<figure>
+  <svg class="viz block h-auto w-full overflow-visible" viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`ViZDoom normalized return of MAPPO and CECL-MAPPO at ${budget}`}>
+    {tickVals.map((t) => (
+      <g>
+        <line class="grid-line" x1={x(t)} x2={x(t)} y1={M.t} y2={H - M.b} />
+        <text x={x(t)} y={H - M.b + 19} font-size="13" text-anchor="middle" style="font-variant-numeric: tabular-nums">{t.toFixed(1)}</text>
+      </g>
+    ))}
+    <line class="axis-line" x1={M.l} x2={W - M.r} y1={H - M.b} y2={H - M.b} />
+    <text x={W - M.r} y={H - 1} font-size="13" text-anchor="end">Normalized return, IQM [95% CI]</text>
+    <text x="0" y={M.t + rowH * rows.length / 2 + 4} font-size="12" class="font-mono" style="letter-spacing:0.06em">{budget.toUpperCase()}</text>
+    {rows.map((r, i) => {
+      const y = M.t + (i + 0.5) * rowH;
+      const on = r.method === "CECL-MAPPO";
+      const color = on ? COLORS.mark : COLORS.base;
+      return (
+        <g
+          class="row"
+          tabindex="0"
+          role="img"
+          aria-label={`${r.method} at ${budget}: ${r.iqm.toFixed(3)}, interval ${r.ci[0].toFixed(3)} to ${r.ci[1].toFixed(3)}`}
+          data-tip-title={`${r.method} \u00b7 ${budget}`}
+          data-tip-rows={JSON.stringify([
+            [r.iqm.toFixed(3), "IQM over three seeds", color],
+            [`[${r.ci[0].toFixed(3)}, ${r.ci[1].toFixed(3)}]`, "95% bootstrap interval", ""],
+          ])}
+        >
+          <rect class="hit" x="0" y={y - rowH / 2} width={W} height={rowH} />
+          <text x={M.l - 10} y={y + 4} font-size="15" text-anchor="end" font-weight={on ? 600 : 400} style={`fill:${COLORS.ink}`}>{r.method}</text>
+          <line x1={x(r.ci[0])} x2={x(r.ci[1])} y1={y} y2={y} stroke={color} stroke-width="2" stroke-linecap="round" />
+          <circle cx={x(r.iqm)} cy={y} r="5.5" fill={color} stroke="#fff" stroke-width="2" />
+          <text x={W - M.r + 10} y={y + 4} font-size="15" font-weight={on ? 600 : 400} style={`fill:${COLORS.ink}; font-variant-numeric: tabular-nums`}>{r.iqm.toFixed(3)}</text>
+        </g>
+      );
+    })}
+  </svg>
+</figure>
