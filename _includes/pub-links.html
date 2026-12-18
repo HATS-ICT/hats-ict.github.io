@@ -4,6 +4,7 @@
 {% endcomment %}
 {% assign pub = include.pub %}
 <div class="flex flex-wrap gap-2">
+    {% if pub.paper %}<a href="{{ pub.paper }}" class="pub-link">Paper</a>{% endif %}
     {% if pub.pdf %}<a href="{{ pub.pdf }}" class="pub-link">PDF</a>{% endif %}
     {% if pub.arxiv %}<a href="{{ pub.arxiv }}" class="pub-link">arXiv</a>{% endif %}
     {% if pub.code %}<a href="{{ pub.code }}" class="pub-link">Code</a>{% endif %}

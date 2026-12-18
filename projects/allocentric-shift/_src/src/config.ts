@@ -7,11 +7,11 @@ export const MEDIA = `${BASE}/media`;
 export const PAGE_URL = "https://hats-ict.github.io/allocentric-shift/";
 export const SITE_ORIGIN = "https://hats-ict.github.io";
 
-/** The new arXiv ID of the ICLR 2027 paper is pending. Set it here to enable the Paper button. */
+/** Optional arXiv metadata for the ICLR 2027 paper, independent of its OpenReview link. */
 export const ARXIV_ID: string | null = null; // TODO-ARXIV
 
 export const LINKS = {
-  paper: ARXIV_ID ? `https://arxiv.org/abs/${ARXIV_ID}` : null,
+  paper: "https://openreview.net/forum?id=i1SbXixzzz",
   code: "https://github.com/HATS-ICT/allocentric-learn",
   dataset: "https://huggingface.co/datasets/wangyz1999/X-EGO-CS",
   pipeline: "https://github.com/wangyz1999/multi-ego-cs",
@@ -52,7 +52,8 @@ export const BIBTEX = `@inproceedings{wang2027allocentric,
   title     = {The Allocentric Shift: Multi-Ego Contrastive Perceptual Alignment from Coordinated Behavior},
   author    = {Wang, Yunzhe and Hans, Soham and Ustun, Volkan},
   booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2027}
+  year      = {2027},
+  url       = {${LINKS.paper}}
 }`;
 
 export const PRIOR_WORK = [

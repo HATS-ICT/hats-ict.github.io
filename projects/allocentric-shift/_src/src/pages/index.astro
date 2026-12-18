@@ -65,10 +65,10 @@ const jsonLd = {
     affiliation: { "@type": "Organization", name: "University of Southern California" },
   })),
   inLanguage: "en",
+  sameAs: LINKS.paper,
   ...(ARXIV_ID
     ? {
         identifier: [{ "@type": "PropertyValue", propertyID: "arXiv", value: ARXIV_ID }],
-        sameAs: `https://arxiv.org/abs/${ARXIV_ID}`,
       }
     : {}),
   keywords: [
@@ -120,6 +120,7 @@ const jsonLd = {
     {AUTHORS.map((a) => <meta name="citation_author" content={a.name} />)}
     <meta name="citation_conference_title" content="International Conference on Learning Representations (ICLR)" />
     <meta name="citation_publication_date" content="2027" />
+    <meta name="citation_abstract_html_url" content={LINKS.paper} />
     {ARXIV_ID && <meta name="citation_pdf_url" content={`https://arxiv.org/pdf/${ARXIV_ID}`} />}
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -156,7 +157,7 @@ const jsonLd = {
           </ul>
           <p class="affiliation">University of Southern California</p>
           <div class="actions">
-            {LINKS.paper && <a href={LINKS.paper} class="btn">Paper</a>}
+            <a href={LINKS.paper} class="btn">Paper</a>
             {RESOURCES.map(({ href, title, label }) => (
               <a href={href} class="btn" title={title}>
                 {href === LINKS.dataset ? (

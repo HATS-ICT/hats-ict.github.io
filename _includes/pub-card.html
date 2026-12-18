@@ -6,6 +6,8 @@
 {% assign pub_link = nil %}
 {% if pub.website %}
     {% assign pub_link = pub.website %}
+{% elsif pub.paper %}
+    {% assign pub_link = pub.paper %}
 {% elsif pub.arxiv %}
     {% assign pub_link = pub.arxiv %}
 {% elsif pub.pdf %}

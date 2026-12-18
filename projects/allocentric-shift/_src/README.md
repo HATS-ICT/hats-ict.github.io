@@ -68,8 +68,8 @@ bundle exec jekyll serve --host 127.0.0.1
   R² (Table 21), the match-held-out arms with encoder seeds (Table 4a, Tables 30-31), the ViZDoom
   returns (Table 6), the dataset statistics (Sec. 3) and the task suite (Table 1).
 - **Hero links, authors and BibTeX entries** live in `src/config.ts`.
-- **arXiv.** Set `ARXIV_ID` in `src/config.ts` (marked `TODO-ARXIV`) and rebuild. This enables the
-  Paper button and adds the arXiv identifier to the JSON-LD and the `citation_pdf_url` meta tag.
+- **Paper.** `LINKS.paper` supplies the OpenReview URL for the hero, citation metadata and BibTeX.
+  Set `ARXIV_ID` separately if an arXiv identifier and PDF URL become available, then rebuild.
 
 ### Explainer video
 

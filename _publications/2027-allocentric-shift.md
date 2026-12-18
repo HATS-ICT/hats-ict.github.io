@@ -6,6 +6,7 @@ venueshort: "ICLR"
 year: 2027
 date: 2026-12-17
 thumbnail: /assets/images/work/allocentric-shift.webp
+paper: "https://openreview.net/forum?id=i1SbXixzzz"
 pdf: 
 arxiv: 
 code: "https://github.com/HATS-ICT/allocentric-learn"
