@@ -1,0 +1,37 @@
+---
+import { BIBTEX } from "../config";
+---
+
+<div class="relative border border-stone-200 bg-white" data-bibtex>
+  <pre class="overflow-x-auto px-5 pt-14 pb-5 font-mono text-[12.5px] leading-relaxed text-stone-800 sm:text-[13px]"><code>{BIBTEX}</code></pre>
+  <button type="button" class="btn absolute top-3 right-3 px-3 py-1.5 text-[11px]" data-copy>
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" fill="none" stroke="currentColor" /><path d="M1.5 8.5 V1.5 H8.5" fill="none" stroke="currentColor" /></svg>
+    <span data-label>Copy</span>
+  </button>
+  <p class="sr-only" aria-live="polite" data-status></p>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-bibtex]")) {
+    const btn = root.querySelector<HTMLButtonElement>("[data-copy]")!;
+    const label = btn.querySelector("[data-label]")!;
+    const status = root.querySelector("[data-status]")!;
+    const text = root.querySelector("code")!.textContent ?? "";
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        label.textContent = "Copied";
+        status.textContent = "BibTeX copied to the clipboard.";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(root.querySelector("code")!);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+        label.textContent = "Selected";
+        status.textContent = "BibTeX selected. Press Ctrl+C or Command+C to copy.";
+      }
+      setTimeout(() => (label.textContent = "Copy"), 2000);
+    });
+  }
+</script>

@@ -1,0 +1,75 @@
+---
+// Synchronized ten-view clip from the public X-EGO-CS assets, re-encoded for the web
+// (H.264, 1440x324, 24 fps, muted, faststart; see README). Autoplay is skipped under reduced motion.
+import { MEDIA } from "../config";
+---
+
+<figure data-ten-views>
+  <div class="relative border border-stone-200 bg-ink">
+    <section class="overflow-x-auto" tabindex="0" aria-label="Ten-view video, scrolls sideways on narrow screens">
+      <video
+        class="block aspect-[1440/324] w-full min-w-[46rem] bg-ink sm:min-w-0"
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster={`${MEDIA}/ten-views-poster.webp`}
+        width="1440"
+        height="324"
+        aria-describedby="ten-views-caption"
+      >
+        <source src={`${MEDIA}/ten-views.mp4`} type="video/mp4" />
+      </video>
+    </section>
+    <button
+      type="button"
+      class="absolute right-2 bottom-2 inline-flex items-center gap-1.5 border border-white/30 bg-ink/75 px-2.5 py-1.5 font-mono text-[10.5px] tracking-[0.12em] text-white uppercase backdrop-blur-sm transition-colors hover:bg-ink"
+      data-toggle
+      aria-pressed="false"
+    >
+      <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" data-icon-play><path d="M1.5 1 L9 5 L1.5 9 Z" fill="currentColor" /></svg>
+      <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" data-icon-pause hidden><path d="M1.5 1 H4 V9 H1.5 Z M6 1 H8.5 V9 H6 Z" fill="currentColor" /></svg>
+      <span data-label>Play</span>
+    </button>
+  </div>
+  <p class="mt-2 font-mono text-[10.5px] tracking-[0.12em] text-stone-500 uppercase sm:hidden" aria-hidden="true">Swipe to see all ten views</p>
+  <figcaption id="ten-views-caption" class="mt-3 flex flex-col gap-1 text-sm leading-relaxed text-stone-600 sm:flex-row sm:justify-between sm:gap-6">
+    <span>Ten synchronized first-person views of one round, one row per team. Each teammate sees a different part of the same moment.</span>
+    <span class="shrink-0 text-stone-500">Shown with the HUD. Models see HUD-masked video (Appendix B).</span>
+  </figcaption>
+</figure>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-ten-views]")) {
+    const video = root.querySelector("video")!;
+    const btn = root.querySelector<HTMLButtonElement>("[data-toggle]")!;
+    const label = btn.querySelector("[data-label]")!;
+    const sync = () => {
+      const playing = !video.paused;
+      btn.setAttribute("aria-pressed", String(playing));
+      label.textContent = playing ? "Pause" : "Play";
+      btn.querySelector<SVGElement>("[data-icon-play]")!.toggleAttribute("hidden", playing);
+      btn.querySelector<SVGElement>("[data-icon-pause]")!.toggleAttribute("hidden", !playing);
+    };
+    // A pause by the reader holds until they press play again.
+    let held = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    video.addEventListener("play", sync);
+    video.addEventListener("pause", sync);
+    btn.addEventListener("click", () => {
+      held = !video.paused;
+      if (video.paused) video.play();
+      else video.pause();
+    });
+    {
+      // Play while the clip is on screen.
+      new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting && !held) video.play().catch(() => {});
+          else if (!entry.isIntersecting) video.pause();
+        },
+        { threshold: 0.25 },
+      ).observe(video);
+    }
+    sync();
+  }
+</script>

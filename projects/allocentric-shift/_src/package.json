@@ -1,0 +1,26 @@
+{
+  "name": "allocentric-shift-page",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Project page for The Allocentric Shift (ICLR 2027), built into ../ for the HATS lab Jekyll site.",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build && node scripts/postbuild.mjs",
+    "check": "html-validate dist/index.html && node scripts/check.mjs",
+    "check:online": "node scripts/check.mjs --online",
+    "og": "node scripts/og.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "mathjax-full": "^3.2.2",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "html-validate": "^11.29.0"
+  }
+}

@@ -1,0 +1,90 @@
+---
+// Schematic of the CECL target m_ij for one batch (Sec. 4.1, Eq. 1). Same team at the same round and
+// time gives m = +1, every other pair gives m = -1, and self-pairs are excluded. A highlight steps
+// through the anchors i; it is CSS only and stops under prefers-reduced-motion.
+import { COLORS } from "../lib/viz";
+
+const GROUPS = [
+  { label: "Team A, moment t", size: 5 },
+  { label: "Team B, moment t", size: 4 },
+  { label: "Team A, moment t′", size: 5 },
+  { label: "Another round", size: 3 },
+];
+const N = GROUPS.reduce((s, g) => s + g.size, 0);
+const cell = 14;
+const gap = 2;
+const left = 132;
+const top = 14;
+const size = N * cell;
+let start = 0;
+const spans = GROUPS.map((g) => {
+  const s = { ...g, from: start };
+  start += g.size;
+  return s;
+});
+const W = left + size + 8;
+const H = top + size + 70;
+const stepSeconds = 0.75;
+---
+
+<figure class="am" style={`--am-n:${N}; --am-cell:${cell}px; --am-dur:${(N * stepSeconds).toFixed(2)}s`}>
+  <svg class="viz block h-auto w-full max-w-[26rem] overflow-visible" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="am-title am-desc">
+    <title id="am-title">CECL target matrix for one batch</title>
+    <desc id="am-desc">
+      A {N} by {N} grid of window pairs. Cells inside the diagonal blocks, which pair teammates at the same moment, are positives.
+      All other cells, including opponents at the same moment, the same team at another moment, and another round, are negatives.
+      The diagonal is excluded.
+    </desc>
+    {spans.map((g) => (
+      <g>
+        <line x1={left - 8} x2={left - 8} y1={top + g.from * cell + 2} y2={top + (g.from + g.size) * cell - 2} stroke={COLORS.baseSoft} stroke-width="2" />
+        <text x={left - 14} y={top + (g.from + g.size / 2) * cell + 3.5} font-size="10.5" text-anchor="end">{g.label}</text>
+      </g>
+    ))}
+    <g>
+      <rect x={left} y={top} width={size} height={size} fill="#ece9e4" />
+      {spans.map((g) => (
+        <rect x={left + g.from * cell} y={top + g.from * cell} width={g.size * cell} height={g.size * cell} fill={COLORS.mark} />
+      ))}
+      {Array.from({ length: N + 1 }, (_, k) => (
+        <path d={`M${left + k * cell} ${top}V${top + size}M${left} ${top + k * cell}H${left + size}`} stroke="#fff" stroke-width={gap} />
+      ))}
+      {Array.from({ length: N }, (_, k) => (
+        <rect x={left + k * cell + gap / 2} y={top + k * cell + gap / 2} width={cell - gap} height={cell - gap} fill="#fff" stroke="#e7e5e4" stroke-width="1" />
+      ))}
+    </g>
+    <rect class="am-band" x={left - 3} y={top - 1} width={size + 6} height={cell + 2} fill="none" stroke={COLORS.ink} stroke-width="1.5" rx="2" />
+    <g transform={`translate(${left}, ${top + size + 22})`} font-size="10.5">
+      <rect x="0" y="-9" width="11" height="11" rx="1.5" fill={COLORS.mark} />
+      <text x="17" y="0.5">m = +1: teammates, same moment</text>
+      <rect x="0" y="9" width="11" height="11" rx="1.5" fill="#ece9e4" />
+      <text x="17" y="18.5">m = −1: all other pairs</text>
+      <rect x="0.5" y="27.5" width="10" height="10" fill="none" stroke="#d6d3d1" />
+      <text x="17" y="36.5">i = j, excluded</text>
+    </g>
+  </svg>
+  <figcaption class="mt-2 text-sm leading-relaxed text-stone-600">
+    Schematic of one batch. The outlined row steps through the anchors <i>i</i>. Each anchor is pulled toward its
+    synchronized teammates and pushed from opponents, from its own team at other moments and from other rounds.
+  </figcaption>
+</figure>
+
+<style>
+  .am-band {
+    animation: am-step var(--am-dur) steps(var(--am-n), jump-none) infinite;
+    transform-box: view-box;
+  }
+  @keyframes am-step {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc((var(--am-n) - 1) * var(--am-cell)));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .am-band {
+      animation: none;
+    }
+  }
+</style>

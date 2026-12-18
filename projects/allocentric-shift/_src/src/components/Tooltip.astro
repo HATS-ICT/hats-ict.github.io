@@ -1,0 +1,77 @@
+---
+// One shared tooltip for every chart mark that carries data-tip-title / data-tip-rows.
+// Tooltips repeat values that are also in aria-labels, captions or data tables.
+---
+
+<div class="viz-tip" id="viz-tip" role="tooltip" hidden></div>
+
+<script>
+  const tip = document.getElementById("viz-tip") as HTMLDivElement;
+  let active: Element | null = null;
+
+  function fill(el: Element) {
+    tip.replaceChildren();
+    const title = document.createElement("p");
+    title.className = "mb-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-stone-500";
+    title.textContent = el.getAttribute("data-tip-title") ?? "";
+    tip.append(title);
+    const rows: [string, string, string][] = JSON.parse(el.getAttribute("data-tip-rows") ?? "[]");
+    for (const [value, label, color] of rows) {
+      const row = document.createElement("p");
+      row.className = "flex items-baseline gap-2";
+      const key = document.createElement("span");
+      key.style.cssText = `display:inline-block;width:10px;height:2px;align-self:center;background:${color || "transparent"}`;
+      const v = document.createElement("strong");
+      v.className = "font-semibold text-ink";
+      v.style.fontVariantNumeric = "tabular-nums";
+      v.textContent = value;
+      const l = document.createElement("span");
+      l.className = "text-stone-600";
+      l.textContent = label;
+      row.append(key, v, l);
+      tip.append(row);
+    }
+  }
+
+  function place(x: number, y: number) {
+    const pad = 14;
+    const r = tip.getBoundingClientRect();
+    let left = x + pad;
+    let top = y + pad;
+    if (left + r.width > window.innerWidth - 8) left = x - r.width - pad;
+    if (top + r.height > window.innerHeight - 8) top = y - r.height - pad;
+    tip.style.left = `${Math.max(8, left)}px`;
+    tip.style.top = `${Math.max(8, top)}px`;
+  }
+
+  function show(el: Element, x: number, y: number) {
+    if (active !== el) {
+      active = el;
+      fill(el);
+    }
+    tip.hidden = false;
+    place(x, y);
+  }
+
+  function hide() {
+    active = null;
+    tip.hidden = true;
+  }
+
+  document.addEventListener("pointermove", (ev) => {
+    const el = (ev.target as Element).closest?.("[data-tip-title]");
+    if (el && ev.pointerType !== "touch") show(el, ev.clientX, ev.clientY);
+    else if (active && !el) hide();
+  });
+  document.addEventListener("focusin", (ev) => {
+    const el = (ev.target as Element).closest?.("[data-tip-title]");
+    if (!el) return hide();
+    const r = el.getBoundingClientRect();
+    show(el, r.left + r.width / 2, r.top + r.height / 2);
+  });
+  document.addEventListener("focusout", hide);
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") hide();
+  });
+  window.addEventListener("scroll", () => active && !document.activeElement?.closest("[data-tip-title]") && hide(), { passive: true });
+</script>
