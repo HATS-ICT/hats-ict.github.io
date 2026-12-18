@@ -560,7 +560,8 @@ const jsonLd = {
             </p>
             <p>
               At 5M frames, CECL-MAPPO reaches a normalized return of <strong>0.734</strong> [0.729, 0.743] against 0.565 [0.554, 0.580] for MAPPO.
-              This 5M-frame return is above the 10M-frame return of either method.
+              This 5M-frame return is above the 10M-frame return of either method. The code is in
+              <a href={LINKS.doom} class="underline decoration-stone-300 underline-offset-2 hover:decoration-current">X-Ego-DOOM</a>.
             </p>
           </Finding>
         </div>
@@ -573,13 +574,14 @@ const jsonLd = {
           <ul class="grid gap-px border border-stone-200 bg-stone-200 sm:grid-cols-2 lg:grid-cols-3">
             {[
               { kind: "Code", title: "allocentric-learn", body: "Official code for this paper.", href: LINKS.code, host: "github.com/HATS-ICT/allocentric-learn" },
+              { kind: "Control code", title: "X-Ego-DOOM", body: "The two-agent ViZDoom experiment: MAPPO with the cross-ego term.", href: LINKS.doom, host: "github.com/HATS-ICT/X-Ego-DOOM" },
               { kind: "Dataset", title: "X-Ego-CS", body: "Synchronized first-person video of every player, with state and action trajectories.", href: LINKS.dataset, host: "huggingface.co/datasets/wangyz1999/X-EGO-CS" },
               { kind: "Collection pipeline", title: "multi-ego-cs", body: "The open pipeline that records synchronized multi-player video from Counter-Strike 2 replays.", href: LINKS.pipeline, host: "github.com/wangyz1999/multi-ego-cs" },
               { kind: "Earlier work", title: "X-Ego", body: "Our earlier paper on team-level situational awareness through cross-egocentric contrastive video representation learning.", href: LINKS.xego, host: "arXiv 2510.19150" },
               { kind: "Legacy code", title: "x-ego", body: "The archived code of the X-Ego paper.", href: LINKS.xegoCode, host: "github.com/HATS-ICT/x-ego" },
               { kind: "Related benchmark", title: "GameplayQA", body: "Decision-dense, POV-synced multi-video understanding of 3D virtual agents, ACL 2026.", href: LINKS.gameplayqa, host: "hats-ict.github.io/gameplayqa" },
-            ].map((r) => (
-              <li class="bg-paper">
+            ].map((r, i, all) => (
+              <li class={i === all.length - 1 && all.length % 3 === 1 ? "bg-paper sm:col-span-2 lg:col-span-3" : "bg-paper"}>
                 <a href={r.href} class="group flex h-full flex-col p-7 transition-colors hover:bg-white">
                   <span class="eyebrow mb-3">{r.kind}</span>
                   <span class="font-display text-xl font-medium text-ink transition-colors group-hover:text-cardinal">{r.title}</span>

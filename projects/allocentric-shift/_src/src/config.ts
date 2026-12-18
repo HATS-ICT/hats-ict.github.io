@@ -17,6 +17,7 @@ export const LINKS = {
   xego: "https://arxiv.org/abs/2510.19150",
   xegoCode: "https://github.com/HATS-ICT/x-ego",
   pipeline: "https://github.com/wangyz1999/multi-ego-cs",
+  doom: "https://github.com/HATS-ICT/X-Ego-DOOM",
   gameplayqa: "/gameplayqa/",
   lab: "/",
 } as const;
