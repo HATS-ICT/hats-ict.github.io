@@ -8,9 +8,9 @@ date: 2026-12-17
 thumbnail: /assets/images/work/allocentric-shift.webp
 pdf: 
 arxiv: 
-code: 
-dataset: 
-website: 
+code: "https://github.com/HATS-ICT/allocentric-learn"
+dataset: "https://huggingface.co/datasets/wangyz1999/X-EGO-CS"
+website: "https://hats-ict.github.io/allocentric-shift/"
 slides: 
 video: 
 hide: false
