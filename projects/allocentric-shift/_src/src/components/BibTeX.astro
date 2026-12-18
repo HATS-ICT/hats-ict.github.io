@@ -1,10 +1,14 @@
 ---
-import { BIBTEX } from "../config";
+interface Props {
+  entry: string;
+  name: string;
+}
+const { entry, name } = Astro.props;
 ---
 
-<div class="relative border border-stone-200 bg-white" data-bibtex>
-  <pre class="overflow-x-auto px-5 pt-14 pb-5 font-mono text-[12.5px] leading-relaxed text-stone-800 sm:text-[13px]"><code>{BIBTEX}</code></pre>
-  <button type="button" class="btn absolute top-3 right-3 px-3 py-1.5 text-[11px]" data-copy>
+<div class="relative text-ink" data-bibtex>
+  <pre class="overflow-x-auto pt-3 font-mono text-[12.5px] leading-relaxed whitespace-pre-wrap break-words sm:text-[13px]"><code>{entry}</code></pre>
+  <button type="button" aria-label={`Copy BibTeX for ${name}`} class="absolute -top-8 right-0 inline-flex cursor-pointer items-center gap-2 py-1 text-sm font-medium text-accent hover:underline" data-copy>
     <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" fill="none" stroke="currentColor" /><path d="M1.5 8.5 V1.5 H8.5" fill="none" stroke="currentColor" /></svg>
     <span data-label>Copy</span>
   </button>

@@ -32,7 +32,8 @@ Run these from this folder with Node 20 or newer (tested with Node 22) and npm.
 
 `npm run check` (`scripts/check.mjs`) verifies the front matter and `{% raw %}` wrapping, that
 every local URL resolves to a file or Jekyll permalink in this repository, that every `#fragment`
-names an id and no id repeats, that no published name starts with `_` or `.`, and the payload
+names an id and no id repeats, that the page has no navigation back to the host site,
+that no published name starts with `_` or `.`, and the payload
 budget (40 MB in total, 5 MB per file, with the explainer video exempt from the per-file limit).
 
 After building, commit `index.html`, `assets/` and any changed `media/` files together.
@@ -60,45 +61,43 @@ bundle exec jekyll serve --host 127.0.0.1
 
 ## Updating content
 
-- **Text** lives in `src/pages/index.astro`. Every number on the page comes from the camera-ready
-  paper, and each section cites its source (Sec., Fig., Table, Appendix).
+- **Text** lives in `src/pages/index.astro`. The source references for the results are in the
+  chart components and data files.
 - **Numbers** for the charts live in `src/data/`. `location_probe_cells.csv` is a verbatim copy of
   the paper's `figures/data/location_probe_cells.csv` (Table 22). `paper.ts` holds the self-speed
   R² (Table 21), the match-held-out arms with encoder seeds (Table 4a, Tables 30-31), the ViZDoom
   returns (Table 6), the dataset statistics (Sec. 3) and the task suite (Table 1).
-- **Links and authors** live in `src/config.ts`.
+- **Hero links, authors and BibTeX entries** live in `src/config.ts`.
 - **arXiv.** Set `ARXIV_ID` in `src/config.ts` (marked `TODO-ARXIV`) and rebuild. This enables the
   Paper button and adds the arXiv identifier to the JSON-LD and the `citation_pdf_url` meta tag.
 
 ### Explainer video
 
-1. Encode the master (H.264 High profile, 1920 x 1080, yuv420p, AAC, at most 25 MB, faststart):
-
-   ```
-   ffmpeg -i master.mov -c:v libx264 -preset slow -crf 22 -maxrate 2M -bufsize 4M \
-     -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart explainer.mp4
-   ```
-
-2. Save it as `../media/explainer.mp4`. Optionally add a 1920 x 1080 poster at
-   `../media/explainer-poster.webp` and English captions at `../media/explainer.en.vtt`.
-3. Run `npm run build` and `npm run check`, then commit `index.html` and the media files.
-
-Until `explainer.mp4` exists, the slot shows a "Video coming soon" state. No code change is needed
-when the file arrives.
+The hero plays `../media/explainer.mp4` on demand and uses `../media/explainer-poster.webp`.
+The 3:32.5 video has on-screen narration, original instrumental music and sound effects.
+The interactive ten-view clip in the dataset section is independent of the hero.
+See [the render notes](video/README.md) to regenerate both social versions and check the QR codes.
+Run `npm run build` and `npm run check` after replacing the hero files.
 
 ### Media
 
-The committed files in `../media` were produced from the paper figures and the public X-EGO-CS
+The committed files in `../media` were produced from the paper figures and the public X-EGO-CS Dataset
 assets with ffmpeg, poppler (`pdftoppm`, `pdftocairo`), libwebp (`cwebp`) and svgo. To regenerate,
 with `PAPER` pointing at the paper sources:
 
+The dataset demo uses [X-EGO-CS Dataset](https://huggingface.co/datasets/wangyz1999/X-EGO-CS)
+match `1-83d8c953-8d07-4aea-aa5d-ca1573fcf25c-1-1`, round 13, seconds 14 through 28.
+The full-round link points to the earlier dataset demo, from a different round.
+
+1. Select the ten matching rows of `manifest/clips.csv`, ordered by `side` and then `steamid`.
+2. For each 1280 × 720 input at `video_path`, seek to `14 + video_offset_sec` seconds.
+   Use `fps=24:start_time=0,scale=640:360:flags=lanczos,setsar=1` on each stream.
+3. Combine with `xstack=inputs=10:grid=5x2:shortest=1` and encode 336 frames without audio.
+   Use two-pass libx264 at 2870k, 24 fps, yuv420p, GOP 48, medium preset, faststart.
+   The result is a 3200 × 720 loop under 5 MiB.
+
 ```
-# Ten-view loop from the X-EGO-CS dataset demo video: 1440 x 324, 24 fps, muted, at most 4 MB
-ffmpeg -i multi-ego-sync-demo-pistol-h264.mp4 -an -vf "scale=1440:-2,fps=24" -c:v libx264 -preset slow \
-  -b:v 440k -pass 1 -f mp4 /dev/null
-ffmpeg -i multi-ego-sync-demo-pistol-h264.mp4 -an -vf "scale=1440:-2,fps=24" -c:v libx264 -preset slow \
-  -b:v 440k -pass 2 -map_metadata -1 -movflags +faststart ten-views.mp4
-ffmpeg -ss 20 -i ten-views.mp4 -frames:v 1 poster.png && cwebp -q 80 poster.png -o ten-views-poster.webp
+ffmpeg -ss 6 -i ten-views.mp4 -frames:v 1 -c:v libwebp -quality 90 ten-views-poster.webp
 
 # Fig. 1 overview at two widths
 pdftoppm -r 300 -png -singlefile "$PAPER/figures/overview.pdf" overview
@@ -109,19 +108,21 @@ cwebp -q 82 -resize 1200 0 overview.png -o overview-1200.webp
 pdftocairo -svg "$PAPER/figures/teammate_similarity.pdf" ts.svg && npx svgo ts.svg -o teammate-similarity.svg
 pdftocairo -svg "$PAPER/figures/semantic_robustness.pdf" sr.svg && npx svgo sr.svg -o concept-ranks.svg
 
-# ViZDoom frame (Fig. 14) and author photos (256 x 256)
+# ViZDoom demo (episode 000041, original 1184 × 320 MP4), poster and fallback still
+ffmpeg -ss 1.4 -i vizdoom.mp4 -frames:v 1 -c:v libwebp -quality 90 vizdoom-poster.webp
 cwebp -q 82 -resize 1200 0 "$PAPER/imgs/doom.jpg" -o vizdoom.webp
 ```
 
 ## Design notes
 
-- Type: Newsreader (display), IBM Plex Sans (text), IBM Plex Mono (labels), all self-hosted.
-- Colors follow the lab site: paper `#faf9f6`, ink `#1c1917`, cardinal `#990000` for text accents.
-  Chart marks use `#b3261e` for CECL and `#8f8a85` for the frozen baseline. The pair was checked
-  with a palette validator (lightness band, chroma, color-vision-deficiency separation, and contrast
-  of at least 3:1 against the surface), and the baseline also differs in shape (hollow ring).
+- The hero contains the project resource links. The project mark is used only as a favicon.
+  The tactical illustration in `src/styles/field.svg` is decorative. The social card uses the hero.
+- Space Grotesk, Inter and IBM Plex Mono are self-hosted. The hero uses mint and orange
+  for the two teams. In charts, teal marks show CECL and slate marks show the baseline.
+- The ten viewpoints share a single video and timeline. Selecting a tile changes the crop
+  while preserving playback position. Each source tile is 640 × 360 pixels.
 - Charts are SVG rendered at build time, with a hover and focus tooltip, keyboard access, and a
   data table for the location results. Math is rendered at build time to SVG with MathJax, so the
   page loads no math fonts or scripts.
 - Motion respects `prefers-reduced-motion`. The ten-view loop plays only while visible and never
-  under reduced motion.
+  automatically under reduced motion.

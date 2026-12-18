@@ -89,6 +89,14 @@ const resolveLocal = (path) => {
 };
 
 const external = [];
+// Standalone project pages shouldn't send visitors to the host site's navigation.
+for (const [, href] of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
+  const target = new URL(href, ORIGIN + PERMALINK);
+  if (target.origin === ORIGIN && !target.pathname.startsWith(PERMALINK) &&
+      !target.pathname.startsWith("/projects/allocentric-shift/")) {
+    fail(`link leaves the project for the host site: ${href}`);
+  }
+}
 let local = 0;
 let fragments = 0;
 for (const raw of [...urls].sort()) {
@@ -131,7 +139,7 @@ const files = [];
 (function walk(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
-    const rel = relative(PAGE_DIR, p);
+    const rel = relative(PAGE_DIR, p).replaceAll("\\", "/");
     if (rel === "_src") continue; // build source, excluded by Jekyll and counted below
     if (/^[_.]/.test(e.name)) fail(`Jekyll would skip ${rel}`);
     if (e.isDirectory()) walk(p);
@@ -144,6 +152,7 @@ const srcFiles = [];
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     if (["node_modules", "dist", ".astro"].includes(e.name)) continue;
     const p = join(dir, e.name);
+    if (dir === join(SRC, "video") && ["exports", "__pycache__"].includes(e.name)) continue;
     if (e.isDirectory()) walk(p);
     else srcFiles.push({ rel: relative(PAGE_DIR, p), size: statSync(p).size });
   }

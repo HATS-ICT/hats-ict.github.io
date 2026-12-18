@@ -1,75 +1,195 @@
 ---
-// Synchronized ten-view clip from the public X-EGO-CS assets, re-encoded for the web
-// (H.264, 1440x324, 24 fps, muted, faststart; see README). Autoplay is skipped under reduced motion.
 import { MEDIA } from "../config";
+
+const views = Array.from({ length: 10 }, (_, i) => `Team ${i < 5 ? "A" : "B"} · POV ${i % 5 + 1}`);
 ---
 
 <figure data-ten-views>
-  <div class="relative border border-stone-200 bg-ink">
-    <section class="overflow-x-auto" tabindex="0" aria-label="Ten-view video, scrolls sideways on narrow screens">
-      <video
-        class="block aspect-[1440/324] w-full min-w-[46rem] bg-ink sm:min-w-0"
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        poster={`${MEDIA}/ten-views-poster.webp`}
-        width="1440"
-        height="324"
-        aria-describedby="ten-views-caption"
-      >
-        <source src={`${MEDIA}/ten-views.mp4`} type="video/mp4" />
-      </video>
-    </section>
-    <button
-      type="button"
-      class="absolute right-2 bottom-2 inline-flex items-center gap-1.5 border border-white/30 bg-ink/75 px-2.5 py-1.5 font-mono text-[10.5px] tracking-[0.12em] text-white uppercase backdrop-blur-sm transition-colors hover:bg-ink"
-      data-toggle
-      aria-pressed="false"
+  <div class="screen">
+    <video
+      muted loop playsinline controls preload="metadata"
+      poster={`${MEDIA}/ten-views-poster.webp`}
+      width="3200" height="720"
+      aria-describedby="ten-views-caption"
     >
-      <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" data-icon-play><path d="M1.5 1 L9 5 L1.5 9 Z" fill="currentColor" /></svg>
-      <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" data-icon-pause hidden><path d="M1.5 1 H4 V9 H1.5 Z M6 1 H8.5 V9 H6 Z" fill="currentColor" /></svg>
-      <span data-label>Play</span>
-    </button>
+      <source src={`${MEDIA}/ten-views.mp4`} type="video/mp4" />
+    </video>
+    <div class="tiles" hidden>
+      {views.map((name) => (
+        <button type="button" aria-label={`Enlarge ${name}`} title={`Enlarge ${name}`}>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" fill="none" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+      ))}
+    </div>
+    <button class="reset" type="button" hidden>← All recordings</button>
   </div>
-  <p class="mt-2 font-mono text-[10.5px] tracking-[0.12em] text-stone-500 uppercase sm:hidden" aria-hidden="true">Swipe to see all ten views</p>
-  <figcaption id="ten-views-caption" class="mt-3 flex flex-col gap-1 text-sm leading-relaxed text-stone-600 sm:flex-row sm:justify-between sm:gap-6">
-    <span>Ten synchronized first-person views of one round, one row per team. Each teammate sees a different part of the same moment.</span>
-    <span class="shrink-0 text-stone-500">Shown with the HUD. Models see HUD-masked video (Appendix B).</span>
+  <div class="controls" hidden>
+    <button type="button" aria-label="Play" data-toggle>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M3 1 15 8 3 15Z" fill="currentColor" />
+        <path d="M3 1h4v14H3ZM10 1h4v14h-4Z" fill="currentColor" />
+      </svg>
+    </button>
+    <span data-time>0:00</span>
+    <input aria-label="Seek in gameplay video" type="range" min="0" max="1" step="0.01" value="0" />
+    <span data-duration></span>
+    <label>
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="currentColor" aria-hidden="true">
+        <path d="M1 1h5v5H1zM9 1h5v5H9zM1 9h5v5H1zM9 9h5v5H9z"/>
+      </svg>
+      <select aria-label="Player perspective">
+        <option value="-1">All 10 recordings</option>
+        {views.map((name, i) => <option value={i}>{name}</option>)}
+      </select>
+    </label>
+  </div>
+  <figcaption id="ten-views-caption">
+    <span>Mirage · One row per team. <span data-hint hidden>Select a recording to enlarge it.</span></span>
+    <a href="https://huggingface.co/datasets/wangyz1999/X-EGO-CS/resolve/main/assets/multi-ego-sync-demo-pistol-h264.mp4">Original full-round demo ↗</a>
   </figcaption>
 </figure>
 
 <script>
-  for (const root of document.querySelectorAll<HTMLElement>("[data-ten-views]")) {
-    const video = root.querySelector("video")!;
-    const btn = root.querySelector<HTMLButtonElement>("[data-toggle]")!;
-    const label = btn.querySelector("[data-label]")!;
-    const sync = () => {
-      const playing = !video.paused;
-      btn.setAttribute("aria-pressed", String(playing));
-      label.textContent = playing ? "Pause" : "Play";
-      btn.querySelector<SVGElement>("[data-icon-play]")!.toggleAttribute("hidden", playing);
-      btn.querySelector<SVGElement>("[data-icon-pause]")!.toggleAttribute("hidden", !playing);
-    };
-    // A pause by the reader holds until they press play again.
-    let held = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    video.addEventListener("play", sync);
-    video.addEventListener("pause", sync);
-    btn.addEventListener("click", () => {
-      held = !video.paused;
-      if (video.paused) video.play();
-      else video.pause();
-    });
-    {
-      // Play while the clip is on screen.
-      new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting && !held) video.play().catch(() => {});
-          else if (!entry.isIntersecting) video.pause();
-        },
-        { threshold: 0.25 },
-      ).observe(video);
-    }
-    sync();
+  const root = document.querySelector<HTMLElement>("[data-ten-views]")!;
+  const video = root.querySelector("video")!;
+  const tiles = root.querySelector<HTMLElement>(".tiles")!;
+  const reset = root.querySelector<HTMLButtonElement>(".reset")!;
+  const select = root.querySelector("select")!;
+  const toggle = root.querySelector<HTMLButtonElement>("[data-toggle]")!;
+  const seek = root.querySelector("input")!;
+  const time = root.querySelector("[data-time]")!;
+  const duration = root.querySelector("[data-duration]")!;
+  const hint = root.querySelector<HTMLElement>("[data-hint]")!;
+  const format = (s: number) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+
+  // Change only the crop. All ten cameras share one decoder and one playhead.
+  function showView(i: number) {
+    select.value = String(i);
+    tiles.hidden = i >= 0;
+    reset.hidden = i < 0;
+    hint.hidden = i >= 0;
+    video.classList.toggle("zoom", i >= 0);
+    video.style.transform = i < 0 ? "" : `translate(${-(i % 5) * 20}%, ${i < 5 ? 0 : -50}%)`;
   }
+  const buttons = tiles.querySelectorAll("button");
+  buttons.forEach((button, i) => button.addEventListener("click", () => {
+    showView(i);
+    reset.focus({ preventScroll: true });
+  }));
+  select.addEventListener("change", () => showView(Number(select.value)));
+  reset.addEventListener("click", () => {
+    const previous = Number(select.value);
+    showView(-1);
+    buttons[previous].focus({ preventScroll: true });
+  });
+
+  const sync = () => {
+    toggle.setAttribute("aria-label", video.paused ? "Play" : "Pause");
+    time.textContent = format(video.currentTime);
+    if (Number.isFinite(video.duration)) {
+      duration.textContent = format(video.duration);
+      seek.max = String(video.duration);
+      seek.value = String(video.currentTime);
+      seek.setAttribute("aria-valuetext", format(video.currentTime));
+    }
+  };
+  for (const event of ["play", "pause", "timeupdate", "loadedmetadata"]) video.addEventListener(event, sync);
+  seek.addEventListener("input", () => { video.currentTime = seek.valueAsNumber; });
+  let held = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  toggle.addEventListener("click", () => {
+    held = !video.paused;
+    if (held) video.pause();
+    else video.play().catch(sync);
+  });
+  video.controls = false;
+  showView(-1);
+  root.querySelector<HTMLElement>(".controls")!.hidden = false;
+  sync();
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) video.pause();
+    else if (!held) video.play().catch(sync);
+  }).observe(video);
 </script>
+
+<style>
+  figure {
+    margin-inline: auto;
+    color: #ebf3fb;
+  }
+  .screen, .controls { background: #112132; }
+  .screen {
+    overflow: hidden;
+    position: relative;
+  }
+  video { width: 100%; height: auto; background: #122234; }
+  /* Show a single feed at its encoded size. */
+  figure:has(.zoom) { max-width: 640px; }
+  .screen:has(.zoom) { aspect-ratio: 16/9; }
+  video.zoom { width: 500%; max-width: none; }
+  .tiles:not([hidden]) {
+    display: grid;
+    position: absolute;
+    inset: 0;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+  button, select, input { cursor: pointer; }
+  .tiles button {
+    box-shadow: inset 0 0 0 1px #081423;
+    display: grid;
+    place-items: center;
+    color: var(--color-mint);
+  }
+  .tiles button:nth-child(n+6) { color: #ffab63; }
+  .tiles button:is(:hover,:focus-visible) {
+    background: #0003;
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+  .tiles svg { opacity: 0; filter: drop-shadow(0 1px 2px black); }
+  .tiles button:is(:hover,:focus-visible) svg { opacity: 1; }
+  .reset {
+    position: absolute;
+    top: .8rem;
+    left: .8rem;
+    background: #081423dc;
+    padding: .4rem .9rem;
+    font-size: .85rem;
+  }
+  .controls:not([hidden]) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1rem 0 .4rem;
+    font: 500 .8rem var(--font-mono);
+    color-scheme: dark;
+  }
+  .controls button { display: grid; place-items: center; width: 40px; height: 40px; }
+  .controls :focus-visible, .reset:focus-visible { outline-color: var(--color-mint); }
+  .controls button:hover { color: var(--color-mint); }
+  [aria-label="Play"] path:last-child, [aria-label="Pause"] path:first-child { display: none; }
+  input { flex: 1; min-width: 0; height: 24px; accent-color: var(--color-mint); }
+  label { display: flex; align-items: center; gap: .5rem; border-left: 1px solid #456; padding-left: 1rem; }
+  select { font: 550 .85rem var(--font-body); background: #112132; padding: .4rem 0; }
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-top: .5rem;
+    font-size: .83rem;
+    color: #475569;
+  }
+  figcaption a { color: var(--color-accent); }
+  figcaption a:hover { text-decoration: underline; }
+  @media (max-width: 40rem) {
+    .controls:not([hidden]) { gap: .5rem; padding-inline: .25rem .6rem; font-size: .72rem; }
+    label { border: 0; padding-left: 0; }
+    label svg { display: none; }
+    select { font-size: .75rem; }
+    figcaption { font-size: .78rem; }
+  }
+</style>

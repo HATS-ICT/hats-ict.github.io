@@ -1,38 +1,12 @@
 ---
-// One finding. On wide screens the figure leads on the left and the claim and evidence sit on the
-// right. On narrow screens the claim comes first, then the figure, then the evidence.
 interface Props {
-  index: number;
   id: string;
   title: string;
-  refs: string;
-  stats?: { value: string; label: string }[];
 }
-const { index, id, title, refs, stats = [] } = Astro.props;
+const { id, title } = Astro.props;
 ---
 
-<article class="grid gap-x-12 gap-y-7 border-t border-stone-200 py-12 first:border-t-0 first:pt-2 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:py-16" aria-labelledby={id}>
-  <header class="lg:col-span-5 lg:col-start-8 lg:row-start-1">
-    <p class="eyebrow mb-3 text-cardinal">Finding {index}</p>
-    <h3 id={id} class="font-display text-2xl leading-snug font-medium tracking-tight text-ink sm:text-[1.7rem]">{title}</h3>
-  </header>
-  <div class="min-w-0 lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-    <slot name="figure" />
-  </div>
-  <div class="lg:col-span-5 lg:col-start-8 lg:row-start-2">
-    <div class="prose-body space-y-4"><slot /></div>
-    <p class="mt-5 ref">{refs}</p>
-    {
-      stats.length > 0 && (
-        <dl class="mt-7 divide-y divide-stone-200 border-y border-stone-200">
-          {stats.map((s) => (
-            <div class="flex flex-col-reverse gap-0.5 py-3 sm:flex-row-reverse sm:items-baseline sm:justify-end sm:gap-5">
-              <dt class="text-[13px] leading-snug text-stone-600">{s.label}</dt>
-              <dd class="shrink-0 text-xl font-semibold tracking-tight text-ink sm:w-40">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-      )
-    }
-  </div>
+<article aria-labelledby={id}>
+  <h3 id={id}>{title}</h3>
+  <slot />
 </article>

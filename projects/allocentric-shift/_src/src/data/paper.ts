@@ -59,9 +59,9 @@ export const SELF_SPEED: { encoder: EncoderId; r2: [number, number] }[] = [
  */
 export const HELD_OUT_ARMS = [
   { key: "frozen", label: "Frozen encoder", detail: "No adaptation", mean: 69.35, seeds: [] as number[] },
-  { key: "single-view", label: "Single-view adaptation", detail: "Two views of one clip", mean: 69.77, seeds: [69.84, 70.04, 69.96, 69.6, 69.42] },
+  { key: "single-view", label: "Same-clip pairing", detail: "One clip, two augmentations", mean: 69.77, seeds: [69.84, 70.04, 69.96, 69.6, 69.42] },
   { key: "time-shifted", label: "Time-shifted teammates", detail: "Same round, 10-20 s apart", mean: 70.93, seeds: [] },
-  { key: "pseudo-teams", label: "Pseudo-teams", detail: "Other rounds, same side and phase", mean: 72.34, seeds: [72.42, 72.2, 72.33, 72.54, 72.23] },
+  { key: "pseudo-teams", label: "Different rounds", detail: "Same side and round phase", mean: 72.34, seeds: [72.42, 72.2, 72.33, 72.54, 72.23] },
   { key: "synchronized-size-matched", label: "Synchronized, size-matched", detail: "Same moment, time-shifted group sizes", mean: 73.35, seeds: [] },
   { key: "synchronized", label: "Synchronized teammates", detail: "Same moment", mean: 73.4, seeds: [73.44, 73.2, 73.52, 73.3, 73.52] },
 ] as const;
@@ -78,19 +78,41 @@ export const VIZDOOM = [
   ] },
 ] as const;
 
-/** X-Ego-CS at a glance (Sec. 3). */
+/** X-EGO-CS Dataset at a glance (Sec. 3). */
 export const STATS = [
-  { value: "273", unit: "hours", label: "Synchronized player-view video" },
+  { value: "273", unit: "hours", label: "Synchronized multi-ego video" },
   { value: "101", unit: "matches", label: "High-skill Counter-Strike 2" },
   { value: "8", unit: "maps", label: "Benchmark on Mirage, replicated on Dust2 and Inferno" },
   { value: "720", unit: "players", label: "Unique players across 2,168 rounds" },
-  { value: "33", unit: "tasks", label: "Linear probes on one observer's view" },
+  { value: "33", unit: "tasks", label: "Linear probes on one egocentric observation" },
 ] as const;
 
-/** Task suite (Table 1). */
+/** Table 7, Appendix A. Each timed prediction counts as one probe. */
 export const TASK_GROUPS = [
-  { name: "Self", count: 12, about: "The observer", items: ["Region (23 callouts)", "Kill and death events", "In combat", "Movement speed"] },
-  { name: "Teammate", count: 7, about: "The observer's allies", items: ["Occupied regions", "In combat", "Alive count", "Movement speed"] },
-  { name: "Enemy", count: 5, about: "The opposing team", items: ["Occupied regions", "Alive count"] },
-  { name: "Global", count: 9, about: "The round", items: ["Any kill", "Bomb planted, plant site, will plant", "Post-plant outcome", "Round winner and outcome reason"] },
+  { name: "Self", color: "#0663ae", example: "Where am I? How fast am I moving?", rows: [
+    ["Region", "Multiclass", "Now, +5, +10, +20 s", 4],
+    ["Kill", "Binary", "Within 5, 10, 20 s", 3],
+    ["Death", "Binary", "Within 5, 10, 20 s", 3],
+    ["In combat", "Binary", "Now", 1],
+    ["Movement speed", "Regression", "Now", 1],
+  ] },
+  { name: "Teammate", color: "#007568", example: "Which regions do my teammates occupy?", rows: [
+    ["Occupied regions", "Multi-label", "Now, +5, +10, +20 s", 4],
+    ["In combat", "Binary", "Now", 1],
+    ["Alive count", "Multiclass", "Now", 1],
+    ["Movement speed", "Regression", "Now", 1],
+  ] },
+  { name: "Opponent", color: "#b51d47", example: "Where will opponents be in 10 seconds?", rows: [
+    ["Occupied regions", "Multi-label", "Now, +5, +10, +20 s", 4],
+    ["Alive count", "Multiclass", "Now", 1],
+  ] },
+  { name: "Global", color: "#7152a1", example: "Who will win the round?", rows: [
+    ["Any kill", "Binary", "Within 5, 10, 20 s", 3],
+    ["Bomb planted", "Binary", "Now", 1],
+    ["Plant site", "Binary", "Eventual", 1],
+    ["Will plant", "Binary", "Eventual", 1],
+    ["Post-plant outcome", "Binary", "Eventual", 1],
+    ["Round winner", "Binary", "Eventual", 1],
+    ["Round outcome reason", "Multiclass", "Eventual", 1],
+  ] },
 ] as const;

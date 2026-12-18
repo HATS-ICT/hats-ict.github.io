@@ -14,22 +14,13 @@ export const LINKS = {
   paper: ARXIV_ID ? `https://arxiv.org/abs/${ARXIV_ID}` : null,
   code: "https://github.com/HATS-ICT/allocentric-learn",
   dataset: "https://huggingface.co/datasets/wangyz1999/X-EGO-CS",
-  xego: "https://arxiv.org/abs/2510.19150",
-  xegoCode: "https://github.com/HATS-ICT/x-ego",
   pipeline: "https://github.com/wangyz1999/multi-ego-cs",
   doom: "https://github.com/HATS-ICT/X-Ego-DOOM",
-  gameplayqa: "/gameplayqa/",
-  lab: "/",
 } as const;
 
 /**
- * Explainer video (about 90 s, self-hosted). Drop the encoded file at ../media/explainer.mp4
- * (optionally with ../media/explainer-poster.webp and English captions at ../media/explainer.en.vtt),
- * then rebuild. Until the file exists, the slot shows a "Video coming soon" state. Recommended
- * encode: H.264 High profile, 1920x1080, yuv420p, AAC audio, at most 25 MB (the rate cap keeps
- * 90 s under about 24 MB), with the moov atom first for progressive playback:
- *   ffmpeg -i master.mov -c:v libx264 -preset slow -crf 22 -maxrate 2M -bufsize 4M \
- *     -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart explainer.mp4
+ * The wide render in video/ produces a 212.5-second web encode and poster in ../media/.
+ * Rebuild after rendering to include the video and any optional English caption track.
  */
 export const EXPLAINER = {
   src: `${MEDIA}/explainer.mp4`,
@@ -55,7 +46,7 @@ export const TITLE = "The Allocentric Shift";
 export const SUBTITLE = "Multi-Ego Contrastive Perceptual Alignment from Coordinated Behavior";
 export const FULL_TITLE = `${TITLE}: ${SUBTITLE}`;
 export const DESCRIPTION =
-  "Cross-Ego Contrastive Learning aligns teammates' synchronized first-person views. On X-Ego-CS, 273 hours of Counter-Strike 2 gameplay, alignment makes other players' locations more predictable from one view at a cost to the observer's own motion. ICLR 2027.";
+  "CECL learns from synchronized multi-ego video in the X-EGO-CS Dataset. A 33-task benchmark reveals a trade-off between locating others and estimating self-motion. ICLR 2027.";
 
 export const BIBTEX = `@inproceedings{wang2027allocentric,
   title     = {The Allocentric Shift: Multi-Ego Contrastive Perceptual Alignment from Coordinated Behavior},
@@ -63,3 +54,44 @@ export const BIBTEX = `@inproceedings{wang2027allocentric,
   booktitle = {International Conference on Learning Representations (ICLR)},
   year      = {2027}
 }`;
+
+export const PRIOR_WORK = [
+  {
+    name: "GameplayQA",
+    venue: "ACL 2026",
+    entry: `@inproceedings{wang-etal-2026-gameplayqa,
+  title     = {{GameplayQA}: A Benchmarking Framework for Decision-Dense {POV}-Synced Multi-Video Understanding of {3D} Virtual Agents},
+  author    = {Wang, Yunzhe and Xu, Runhui and Zheng, Kexin and Zhang, Tianyi and Kogundi, Jayavibhav Niranjan and Hans, Soham and Ustun, Volkan},
+  booktitle = {Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  publisher = {Association for Computational Linguistics},
+  pages     = {34333--34355},
+  year      = {2026},
+  doi       = {10.18653/v1/2026.acl-long.1585}
+}`,
+  },
+  {
+    name: "X-Ego",
+    venue: "arXiv 2025",
+    entry: `@article{wang2025xego,
+  title   = {{X-Ego}: Acquiring Team-Level Tactical Situational Awareness via Cross-Egocentric Contrastive Video Representation Learning},
+  author  = {Wang, Yunzhe and Hans, Soham and Ustun, Volkan},
+  journal = {arXiv preprint arXiv:2510.19150},
+  year    = {2025},
+  doi     = {10.48550/arXiv.2510.19150}
+}`,
+  },
+  {
+    name: "Egocentric Team AI",
+    venue: "AAAI Symposium Series 2026",
+    entry: `@inproceedings{hans2026egocentric,
+  title     = {Egocentric Team {AI}: Enabling Tactical Reasoning from the Operator's View},
+  author    = {Hans, Soham and Wang, Yunzhe and Ustun, Volkan},
+  booktitle = {Proceedings of the AAAI Symposium Series},
+  volume    = {8},
+  number    = {1},
+  pages     = {45--49},
+  year      = {2026},
+  doi       = {10.1609/aaaiss.v8i1.42516}
+}`,
+  },
+] as const;

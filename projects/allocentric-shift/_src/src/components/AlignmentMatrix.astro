@@ -42,7 +42,7 @@ const stepSeconds = 0.75;
       </g>
     ))}
     <g>
-      <rect x={left} y={top} width={size} height={size} fill="#ece9e4" />
+      <rect x={left} y={top} width={size} height={size} fill="#e4edf4" />
       {spans.map((g) => (
         <rect x={left + g.from * cell} y={top + g.from * cell} width={g.size * cell} height={g.size * cell} fill={COLORS.mark} />
       ))}
@@ -50,23 +50,19 @@ const stepSeconds = 0.75;
         <path d={`M${left + k * cell} ${top}V${top + size}M${left} ${top + k * cell}H${left + size}`} stroke="#fff" stroke-width={gap} />
       ))}
       {Array.from({ length: N }, (_, k) => (
-        <rect x={left + k * cell + gap / 2} y={top + k * cell + gap / 2} width={cell - gap} height={cell - gap} fill="#fff" stroke="#e7e5e4" stroke-width="1" />
+        <rect x={left + k * cell + gap / 2} y={top + k * cell + gap / 2} width={cell - gap} height={cell - gap} fill="#fff" stroke="#dae5ed" stroke-width="1" />
       ))}
     </g>
     <rect class="am-band" x={left - 3} y={top - 1} width={size + 6} height={cell + 2} fill="none" stroke={COLORS.ink} stroke-width="1.5" rx="2" />
     <g transform={`translate(${left}, ${top + size + 22})`} font-size="10.5">
       <rect x="0" y="-9" width="11" height="11" rx="1.5" fill={COLORS.mark} />
       <text x="17" y="0.5">m = +1: teammates, same moment</text>
-      <rect x="0" y="9" width="11" height="11" rx="1.5" fill="#ece9e4" />
+      <rect x="0" y="9" width="11" height="11" rx="1.5" fill="#e4edf4" />
       <text x="17" y="18.5">m = −1: all other pairs</text>
-      <rect x="0.5" y="27.5" width="10" height="10" fill="none" stroke="#d6d3d1" />
+      <rect x="0.5" y="27.5" width="10" height="10" fill="none" stroke="#c9d7e3" />
       <text x="17" y="36.5">i = j, excluded</text>
     </g>
   </svg>
-  <figcaption class="mt-2 text-sm leading-relaxed text-stone-600">
-    Schematic of one batch. The outlined row steps through the anchors <i>i</i>. Each anchor is pulled toward its
-    synchronized teammates and pushed from opponents, from its own team at other moments and from other rounds.
-  </figcaption>
 </figure>
 
 <style>

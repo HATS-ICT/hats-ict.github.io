@@ -1,0 +1,95 @@
+---
+import Mirage from "./Mirage.astro";
+import { TASK_GROUPS } from "../data/paper";
+
+const groups = TASK_GROUPS.map(group => ({
+  ...group, count: group.rows.reduce<number>((sum, row) => sum + row[3], 0),
+}));
+const total = groups.reduce((sum, group) => sum + group.count, 0);
+if (total !== 33 || groups.map(g => g.count).join() !== "12,7,5,9") {
+  throw new Error("Task counts differ from Table 7.");
+}
+---
+
+<section aria-labelledby="benchmark" class="bench">
+  <h2 id="benchmark">Benchmark</h2>
+  <p>We parsed game logs to generate labels for <strong>{total} benchmark tasks</strong>. Each task uses a linear probe
+    to test what a frozen encoder captures from one player’s five-second clip with the game interface masked.</p>
+  <div class="stripe" aria-hidden="true">
+    {groups.map(g => <span style={{ flex: g.count, background: g.color }} />)}
+  </div>
+  <ul class="perspectives">
+    {groups.map(g => (
+      <li>
+        <h3 style={{color: g.color}}>{g.count} · {g.name}</h3>
+        <p>{g.example}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="explain">
+    <div>
+      <h3>Prediction types</h3>
+      <p>The probes use <strong>multiclass</strong> classification for a single region or an alive count,
+        <strong>multi-label</strong> classification for sets of occupied regions, <strong>binary</strong>
+        classification for yes-or-no events and <strong>regression</strong> for speed.</p>
+    </div>
+    <div>
+      <h3>Time horizons</h3>
+      <p>Location tasks target the clip midpoint or <strong>5, 10 or 20 seconds</strong> after the clip ends.
+        Event tasks ask whether something happens within each interval. Round and bomb tasks predict the final outcome.</p>
+    </div>
+  </div>
+  <Mirage />
+  <details>
+    <summary>Explore all {total} benchmark tasks</summary>
+    <div class="catalog">
+      {groups.map(group => (
+        <table>
+          <caption style={{ color: group.color }}>{group.name} · {group.count} tasks</caption>
+          <thead>
+            <tr>
+              <th scope="col">Target</th>
+              <th scope="col">Type</th>
+              <th scope="col">Horizon</th>
+              <th scope="col">Tasks</th>
+            </tr>
+          </thead>
+          <tbody>
+            {group.rows.map(([task, form, horizon, count]) => (
+              <tr>
+                <th scope="row">{task}</th><td>{form}</td><td>{horizon}</td><td>{count}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ))}
+    </div>
+    <p class="note">Each combination of target and horizon counts as one task. Teammate targets exclude the observer.</p>
+  </details>
+</section>
+
+<style>
+  .stripe { display: flex; gap: 3px; height: .6rem; margin: 1.4rem 0 1.1rem; }
+  .perspectives, .explain, .catalog { display: grid; gap: 1.4rem 2rem; }
+  .perspectives { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .perspectives p { font-size: .93rem; }
+  .explain, .catalog { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 1.45rem; }
+  .explain { padding-block: 1.4rem .45rem; border-top: 1px solid #dce5ec; }
+  .bench h3 { font-size: 1.15rem; margin-bottom: .4rem; }
+  .catalog { align-items: start; }
+  table { font-size: .85rem; border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font: 650 1.05rem var(--font-display); margin-bottom: .45rem; }
+  th,td { padding: .35rem .3rem; text-align: left; border-bottom: 1px solid #dce5ec; }
+  th[scope="row"] { font-weight: 500; }
+  th:last-child,td:last-child { text-align: right; }
+  @media (max-width: 61rem) {
+    .catalog { grid-template-columns: 1fr; }
+    .perspectives { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+  @media (max-width: 42rem) {
+    .explain { grid-template-columns: 1fr; }
+    table { font-size: clamp(.71rem, 3.25vw, .85rem); }
+    td,th { padding-inline: .15rem; }
+    .perspectives { column-gap: 1rem; }
+  }
+</style>

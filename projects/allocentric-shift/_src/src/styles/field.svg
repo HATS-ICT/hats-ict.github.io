@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 700" preserveAspectRatio="none" fill="none">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" stroke="#8bb9d5" stroke-opacity=".12"/>
+      <path d="M21 24h6m-3-3v6" stroke="#8bb9d5" stroke-opacity=".21"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0V6" stroke="#98b9d2" stroke-opacity=".24" stroke-width="2"/>
+    </pattern>
+    <pattern id="steps" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 0V8" stroke="#afcee0" stroke-width="2"/>
+    </pattern>
+    <g id="crate" stroke="#8caec5" stroke-width="1.5">
+      <rect width="34" height="34" rx="1" fill="#2b465e"/>
+      <path d="m4 4 26 26M4 30 30 4" opacity=".6"/>
+    </g>
+    <g id="block">
+      <path d="M0 0h90v54h-30v44H0z" fill="url(#hatch)" stroke="#8caec5" stroke-width="2"/>
+      <path d="M6 7h78v41H54v44H6z" stroke="#8caec5"/>
+    </g>
+    <linearGradient id="cyan">
+      <stop stop-color="#32f4df" stop-opacity=".7"/><stop offset="1" stop-color="#29ddd7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="orange">
+      <stop stop-color="#ff984c" stop-opacity=".78"/><stop offset="1" stop-color="#ff9748" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="white"/><stop offset=".25" stop-color="white" stop-opacity=".4"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="halo"><circle r="35" fill="url(#glow)"/></mask>
+    <g id="player" fill="currentColor">
+      <circle r="35" mask="url(#halo)"/>
+      <circle r="12" fill="none" stroke="currentColor" stroke-opacity=".65"/>
+      <circle r="7" stroke="#081422" stroke-width="2"/>
+      <path d="m13-4 6 4-6 4Z"/>
+    </g>
+    <g id="a" color="#66ffec">
+      <path d="M0 0 150-92V92Z" fill="url(#cyan)"/>
+      <use xlink:href="#player"/>
+    </g>
+    <g id="b" color="#ffab63">
+      <path d="M0 0 150-92V92Z" fill="url(#orange)"/>
+      <use xlink:href="#player"/>
+    </g>
+  </defs>
+  <path fill="url(#grid)" d="M0 0h1600v700H0z"/>
+  <!-- Two edges of a schematic overhead map. The central lane stays clear for the title. -->
+  <g opacity=".32" stroke="#80a5c1" stroke-width="2.5" stroke-linejoin="round">
+    <g transform="rotate(-21 180 290)">
+      <path fill="#2e4a66" d="M-162-90H260V75h-62v44H64V48H-60v107h-102ZM-90 207H88v-26h54v61H46v54H-90ZM-106 380H38v64H-10v124h140v100h-236ZM208 178h112v-54h86v121h-50v114H218v-86h-33v-48h23ZM382 316h164v215h-90V404h-74ZM104 415h98v38h50v76H104Z"/>
+      <path d="M-160 12H95v81h72M140 0v64h54M-150 229H67v-19h58M2 239v36h-80M226 204h114v137h-99v-85h-32M313 265v-33h-45v54h45M145 432v72h84v-33h-54M-54 408h67v20M414 331v52h59v98M311 99v-146h144v168h114M311 35h85v51h31"/>
+      <path stroke-width="7" d="M12 48H64v51M104 181h38v61h-24M185 254v19h33v51M275 359h81v-44M38 401v43H-2M104 480v49h66M224 453h28v41M382 376v28h56"/>
+      <path fill="url(#steps)" stroke-width="1" d="M65 121h65v58H65ZM254 452h56v76h-56Z"/>
+      <use xlink:href="#crate" x="162" y="293"/>
+      <use xlink:href="#crate" x="125" y="293"/>
+      <use xlink:href="#crate" x="163" y="330"/>
+      <use xlink:href="#block" x="378" y="128"/>
+      <use xlink:href="#block" x="172" y="585"/>
+      <path fill="url(#hatch)" d="M-70 310H9v42h-79zM400-120h95v166h-37v-93h-58zM126 32h65v33h-65zM546 177h89v108h-89z"/>
+    </g>
+    <g transform="rotate(24 1390 300)">
+      <path fill="#30465e" d="M1380-80h292v149h-97v74h-63V83h-132ZM1210 19h119v117h93v54h-212ZM1480 209h68v-24h86v89h-84v38h-70ZM1230 269h96v64h62v129h-126v-80h-64v-77h32ZM1490 406h112v-54h112v219h-132v-86h-92ZM1188 531h186v54h-32v83h-154ZM1452 559h66v31h57v88h-123Z"/>
+      <path d="M1403 21h77v37h-77zM1532 0v112h22V43h87M1227 48h81v105h-50v-39h25M1311 171h91M1505 231h66v-26h54M1502 289h25v-38h55M1262 296h38v56h62v89h-72v-85h-60v-33M1372 269h61v61h-61zM1511 458v-33h106v-49h49v163h-60v-81zM1209 564h94v74M1480 585v65h67v-39"/>
+      <path stroke-width="7" d="M1380 53v30h61M1512 105v38h63v-28M1480 244v-35h48M1532 312h18v-38h62M1258 269h68v49M1388 413v49h-86M1490 436v-30h74M1582 520v-35h-32M1374 562v-31h-52"/>
+      <path fill="url(#steps)" stroke-width="1" d="M1410 210h67v46h-67ZM1389 407h74v53h-74Z"/>
+      <use xlink:href="#crate" x="1446" y="109"/>
+      <use xlink:href="#crate" x="1446" y="146"/>
+      <use xlink:href="#crate" x="1550" y="314"/>
+      <use xlink:href="#block" x="1073" y="208"/>
+      <use xlink:href="#block" x="1096" y="381"/>
+      <path fill="url(#hatch)" d="M1198 102h54v89h-54zM1445 492h68v48h-68zM1344 366h42v52h-42zM1102 66h68v55h-68z"/>
+    </g>
+  </g>
+  <g stroke-width="1.6" stroke-dasharray="5 6" stroke-linecap="round" opacity=".66">
+    <path stroke="#50d7cb" d="M-12 36Q102 56 116 132T283 96M-8 231Q44 155 94 194M-24 331Q62 380 189 313M-15 610Q144 575 100 448M-14 540Q75 523 170 546T320 451"/>
+    <path stroke="#f99c5a" d="M1624 19Q1490 87 1504 154M1614 46Q1445 24 1348 82M1618 260Q1597 351 1446 309M1620 394Q1543 428 1526 477M1620 558Q1423 638 1308 408"/>
+  </g>
+  <use xlink:href="#a" transform="translate(283 96) rotate(-8)"/>
+  <use xlink:href="#a" transform="translate(94 194) rotate(27) scale(.85)"/>
+  <use xlink:href="#a" transform="translate(189 313) rotate(-39)"/>
+  <use xlink:href="#a" transform="translate(100 448) rotate(-73) scale(.87)"/>
+  <use xlink:href="#a" transform="translate(320 451) rotate(-23)"/>
+  <use xlink:href="#b" transform="translate(1348 82) rotate(148)"/>
+  <use xlink:href="#b" transform="translate(1504 154) rotate(123) scale(.85)"/>
+  <use xlink:href="#b" transform="translate(1446 309) rotate(202)"/>
+  <use xlink:href="#b" transform="translate(1526 477) rotate(232) scale(.9)"/>
+  <use xlink:href="#b" transform="translate(1308 408) rotate(182)"/>
+</svg>

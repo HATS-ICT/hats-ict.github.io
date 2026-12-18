@@ -13,13 +13,13 @@ export function ticks(d0: number, d1: number, step: number): number[] {
 export const fmt = (v: number, digits = 3) => v.toFixed(digits);
 export const signed = (v: number, digits = 3) => `${v >= 0 ? "+" : "\u2212"}${Math.abs(v).toFixed(digits)}`;
 
-/** Chart colors, validated with the dataviz palette checker (see README). */
+/** Colors for the interactive figures. */
 export const COLORS = {
-  mark: "#b3261e",
-  markSoft: "#e8b4ae",
-  base: "#8f8a85",
-  baseSoft: "#d6d3d1",
+  mark: "#008678",
+  markSoft: "#68c9b9",
+  base: "#74849b",
+  baseSoft: "#c9d7e3",
   surface: "#ffffff",
-  ink: "#1c1917",
-  inkSecondary: "#57534e",
+  ink: "#0d2035",
+  inkSecondary: "#465b74",
 } as const;

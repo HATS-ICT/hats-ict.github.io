@@ -31,7 +31,7 @@ const synced = new Set(["synchronized", "synchronized-size-matched"]);
       const top = M.t + rowH * i;
       const y = stacked ? top + rowH - 18 : top + rowH / 2;
       const on = synced.has(a.key);
-      const color = on ? COLORS.mark : "#78716c";
+      const color = on ? COLORS.mark : COLORS.base;
       const seedNote = a.seeds.length ? `seeds ${a.seeds.map((s) => s.toFixed(2)).join(", ")}` : "";
       return (
         <g
@@ -65,9 +65,5 @@ const synced = new Set(["synchronized", "synchronized-size-matched"]);
     })}
   </svg>
   ))}
-  <figcaption class="mt-3 text-sm leading-relaxed text-stone-600">
-    SigLIP2 on Mirage, 9 held-out test matches, converged linear probes. Large dots are means over encoder seeds,
-    small rings are individual seeds where Table 30 reports them. All adaptation arms share data, optimizer, updates and
-    projector, and differ only in which clips count as positives.
-  </figcaption>
+  <figcaption class="note">Dots show means. Rings show individual seeds where available.</figcaption>
 </figure>
