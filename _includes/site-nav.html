@@ -1,0 +1,18 @@
+{% comment %}
+  Lab name and page links, shown at the top of each page's gold header.
+  Usage: {% include site-nav.html %}
+{% endcomment %}
+<div class="site-nav">
+    <a href="{{ '/' | relative_url }}" class="site-nav__name">HATS</a>
+    <nav class="site-nav__links" aria-label="Main">
+        {% for item in site.navigation %}
+        {% assign is_active = false %}
+        {% if item.url == "/" %}
+            {% if page.url == "/" or page.url == "/index.html" %}{% assign is_active = true %}{% endif %}
+        {% elsif page.url contains item.url %}
+            {% assign is_active = true %}
+        {% endif %}
+        <a href="{{ item.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+    </nav>
+</div>

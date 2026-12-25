@@ -3,153 +3,65 @@ layout: default
 title: People
 ---
 
-<section class="py-16">
-    <div class="max-w-6xl mx-auto px-6">
+{% assign current_people = site.people | where_exp: "p", "p.hide != true" | sort: "order" %}
 
-        <!-- Principal Investigator -->
-        {% assign pi = site.people | where: "category", "pi" | where_exp: "p", "p.hide != true" | sort: "order" %}
-        {% if pi.size > 0 %}
-        <div class="mb-20">
-            {% include section-heading.html number="01" title="Principal Investigator" %}
-
-            {% for person in pi %}
-            {% assign person_link = nil %}
-            {% if person.website %}
-                {% assign person_link = person.website %}
-            {% elsif person.google_scholar %}
-                {% assign person_link = person.google_scholar %}
-            {% endif %}
-            <div class="flex flex-col md:flex-row gap-10 animate-slide-up">
-                <div class="flex-shrink-0">
-                    <div class="w-44 h-44 overflow-hidden border border-stone-200 bg-stone-100">
-                        {% if person_link %}
-                        <a href="{{ person_link }}" class="block w-full h-full">
-                            <img src="{{ person.photo | default: '/assets/images/empty-people.jpg' | relative_url }}"
-                                 alt="{{ person.name }}"
-                                 class="w-full h-full object-cover hover:opacity-90 transition-opacity">
-                        </a>
-                        {% else %}
-                        <img src="{{ person.photo | default: '/assets/images/empty-people.jpg' | relative_url }}"
-                             alt="{{ person.name }}"
-                             class="w-full h-full object-cover">
-                        {% endif %}
-                    </div>
-                </div>
-                <div class="flex-1">
-                    <h3 class="font-display text-3xl font-medium text-ink mb-2 tracking-tight">
-                        {% if person_link %}
-                        <a href="{{ person_link }}" class="hover:text-cardinal transition-colors">{{ person.name }}</a>
-                        {% else %}
-                        {{ person.name }}
-                        {% endif %}
-                    </h3>
-                    <p class="font-mono text-xs uppercase tracking-[0.15em] text-cardinal mb-5">{{ person.title }}</p>
-                    {% if person.bio %}
-                    <p class="text-stone-600 leading-relaxed mb-6 max-w-2xl">{{ person.bio }}</p>
-                    {% endif %}
-                    <div class="flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs uppercase tracking-[0.12em]">
-                        {% if person.email %}
-                        <button onclick="copyEmail('{{ person.email }}')" class="text-stone-500 hover:text-cardinal transition-colors cursor-pointer">Email</button>
-                        {% endif %}
-                        {% if person.google_scholar %}
-                        <a href="{{ person.google_scholar }}" class="text-stone-500 hover:text-cardinal transition-colors">Google Scholar</a>
-                        {% endif %}
-                        {% if person.website %}
-                        <a href="{{ person.website }}" class="text-stone-500 hover:text-cardinal transition-colors">Website</a>
-                        {% endif %}
-                    </div>
+<header class="masthead">
+    <div class="masthead__inner">
+        {% include site-nav.html %}
+        <h1 class="page-title people-title">People</h1>
+        {% assign leads = current_people | where: "category", "pi" %}
+        {% for person in leads %}
+        <div class="lead-person">
+            <div class="lead-person__row">
+                {% include portrait.html person=person %}
+                <div class="lead-person__text">
+                    <h2>{{ person.name }}</h2>
+                    <p class="lead-person__role">{{ person.title }}</p>
+                    <p class="lead-person__bio">{{ person.bio | strip }}</p>
+                    {% include person-links.html person=person scholar_label="Google Scholar" %}
                 </div>
             </div>
+        </div>
+        {% endfor %}
+    </div>
+</header>
+
+<main id="main">
+    <div class="members">
+        <div class="column">
+            {% assign groups = "phd|Ph.D. Students,masters|Master’s Students,staff|Research Staff,collaborators|Collaborators" | split: "," %}
+            {% for group in groups %}
+            {% assign parts = group | split: "|" %}
+            {% assign members = current_people | where: "category", parts[0] %}
+            {% if members.size > 0 %}
+            <section class="member-group{% if members.size > 1 %} member-group--row{% endif %}">
+                <h2>{{ parts[1] }}</h2>
+                <div class="member-group__list">
+                    {% for person in members %}
+                    {% include person-card.html person=person %}
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
             {% endfor %}
         </div>
-        {% endif %}
+    </div>
 
-        <!-- Member groups -->
-        {% assign group_keys = "staff|02|Research Staff,phd|03|Ph.D. Students,masters|04|Master's Students,collaborators|05|Collaborators" | split: "," %}
-        {% for group in group_keys %}
-        {% assign parts = group | split: "|" %}
-        {% assign group_category = parts[0] %}
-        {% assign group_number = parts[1] %}
-        {% assign group_title = parts[2] %}
-        {% assign members = site.people | where: "category", group_category | where_exp: "p", "p.hide != true" | sort: "order" %}
-        {% if members.size > 0 %}
-        <div class="mb-20">
-            {% include section-heading.html number=group_number title=group_title %}
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {% for person in members %}
-                {% include person-card.html person=person index=forloop.index %}
-                {% endfor %}
-            </div>
-        </div>
-        {% endif %}
-        {% endfor %}
-
-        <!-- Past Members -->
-        {% assign past_members = site.people | where: "category", "past-members" | where_exp: "p", "p.hide != true" | sort: "order" %}
-        {% if past_members.size > 0 %}
-        <div class="mb-16">
-            {% include section-heading.html number="06" title="Past Members" %}
-
-            <div class="max-w-3xl border-t border-stone-200">
+    {% assign past_members = current_people | where: "category", "past-members" %}
+    {% if past_members.size > 0 %}
+    <section class="section section--sand past">
+        <div class="column">
+            <h2 class="section-title">Past Members</h2>
+            <div class="past__list">
                 {% for person in past_members %}
-                {% assign person_link = nil %}
-                {% if person.website %}
-                    {% assign person_link = person.website %}
-                {% elsif person.google_scholar %}
-                    {% assign person_link = person.google_scholar %}
-                {% endif %}
-                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3 py-4 border-b border-stone-200 animate-slide-up" style="animation-delay: {{ forloop.index | times: 0.04 }}s;">
-                    {% if person_link %}
-                    <a href="{{ person_link }}" class="font-display font-medium text-ink hover:text-cardinal transition-colors">{{ person.name }}</a>
-                    {% else %}
-                    <span class="font-display font-medium text-ink">{{ person.name }}</span>
-                    {% endif %}
-                    <span class="text-sm text-stone-500">{{ person.title }}</span>
-                    {% if person.year %}
-                    <span class="sm:ml-auto font-mono text-[11px] uppercase tracking-[0.12em] text-stone-400">{{ person.year }}</span>
-                    {% endif %}
+                {% assign person_link = person.website | default: person.google_scholar %}
+                <div>
+                    <h3>{% if person_link %}<a href="{{ person_link }}">{{ person.name }}</a>{% else %}{{ person.name }}{% endif %}</h3>
+                    <p>{% if person.title != "" %}{{ person.title }}, {% endif %}{{ person.year }}</p>
                 </div>
                 {% endfor %}
             </div>
         </div>
-        {% endif %}
-
-    </div>
-</section>
-
-<!-- Toast Notification -->
-<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-4 py-3 bg-ink text-paper font-mono text-xs tracking-wide shadow-lg opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 z-50">
-    <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full"></span>
-    <span id="toast-message">Email copied</span>
-</div>
-
-<script>
-function copyEmail(email) {
-    navigator.clipboard.writeText(email).then(function() {
-        showToast('Email copied — ' + email);
-    }).catch(function(err) {
-        // Fallback for older browsers
-        const textArea = document.createElement('textarea');
-        textArea.value = email;
-        document.body.appendChild(textArea);
-        textArea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textArea);
-        showToast('Email copied — ' + email);
-    });
-}
-
-function showToast(message) {
-    const toast = document.getElementById('toast');
-    const toastMessage = document.getElementById('toast-message');
-    toastMessage.textContent = message;
-
-    toast.classList.remove('opacity-0', 'pointer-events-none');
-    toast.classList.add('opacity-100');
-
-    setTimeout(function() {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0', 'pointer-events-none');
-    }, 2000);
-}
-</script>
+    </section>
+    {% endif %}
+</main>

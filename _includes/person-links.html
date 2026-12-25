@@ -1,0 +1,14 @@
+{% comment %}
+  Contact and profile links for a person.
+  Usage: {% include person-links.html person=person %}
+{% endcomment %}
+{% assign p = include.person %}
+{% if p.email or p.google_scholar or p.website or p.github or p.linkedin %}
+<p class="person-links">
+    {% if p.email %}<a href="mailto:{{ p.email }}">Email</a>{% endif %}
+    {% if p.google_scholar %}<a href="{{ p.google_scholar }}">{{ include.scholar_label | default: "Scholar" }}</a>{% endif %}
+    {% if p.website %}<a href="{{ p.website }}">{% if p.website contains "linkedin.com" %}LinkedIn{% else %}Website{% endif %}</a>{% endif %}
+    {% if p.github %}<a href="{{ p.github }}">GitHub</a>{% endif %}
+    {% if p.linkedin %}<a href="{{ p.linkedin }}">LinkedIn</a>{% endif %}
+</p>
+{% endif %}

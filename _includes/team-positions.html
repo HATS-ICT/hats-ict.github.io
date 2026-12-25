@@ -1,0 +1,76 @@
+{% comment %}
+  Three positions of one team, drawn after Figure 1(a) of the ACG paper
+  (AAMAS 2027 Findings). Schematic, not to scale.
+  Usage: {% include team-positions.html %}
+{% endcomment %}
+{% capture paths %}<path d="M112 70 C170 46 290 28 372 70 C430 100 455 140 456 176 C452 240 430 310 372 328 C320 342 262 330 222 328 M112 84 C66 120 40 190 46 240 C52 290 90 312 140 322 L222 328 M112 84 L322 188 L456 176 M322 188 C270 214 232 262 222 328" fill="none" stroke="#EBD3A6" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="456" cy="176" r="30" fill="#EBD3A6"/>{% endcapture %}
+<div class="positions">
+    <figure>
+        <svg viewBox="0 0 500 376" role="img" aria-label="The team is on the lower path, close to site A">
+            {{ paths }}
+            <ellipse cx="186" cy="326" rx="98" ry="38" fill="#F8CB74"/>
+            <path d="M304 332 L250 330" fill="none" stroke="#8A0C14" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15"/>
+            <path d="M0 0 L-24 -14 L-24 14 Z" transform="translate(226 329) rotate(182)" fill="#8A0C14"/>
+            <path d="M450 214 C446 262 428 300 392 318" fill="none" stroke="#3D0609" stroke-width="7" stroke-linecap="round"/>
+            <path d="M0 0 L-24 -14 L-24 14 Z" transform="translate(368 328) rotate(158)" fill="#3D0609"/>
+            <circle cx="450" cy="214" r="11" fill="#3D0609"/>
+            <circle cx="323" cy="321" r="9.5" fill="#3D0609" stroke="#FDF0DA" stroke-width="3"/>
+            <circle cx="351" cy="319" r="9.5" fill="#3D0609" stroke="#FDF0DA" stroke-width="3"/>
+            <circle cx="321" cy="346" r="9.5" fill="#3D0609" stroke="#FDF0DA" stroke-width="3"/>
+            <circle cx="352" cy="347" r="9.5" fill="#3D0609" stroke="#FDF0DA" stroke-width="3"/>
+            <circle cx="337" cy="333" r="9.5" fill="#3D0609" stroke="#FDF0DA" stroke-width="3"/>
+            <circle cx="126" cy="326" r="31" fill="#8A0C14" stroke="#8A0C14" stroke-width="5"/>
+            <text x="126" y="339" text-anchor="middle" font-size="37" font-weight="700" fill="#FFF6EA">A</text>
+            <circle cx="74" cy="76" r="31" fill="#FDF0DA" stroke="#B08E78" stroke-width="5"/>
+            <text x="74" y="89" text-anchor="middle" font-size="37" font-weight="700" fill="#6E4A40">B</text>
+        </svg>
+        <figcaption>Already heading to A</figcaption>
+    </figure>
+    <figure>
+        <svg viewBox="0 0 500 376" role="img" aria-label="The team is at the fork, with a path open to each site">
+            {{ paths }}
+            <ellipse cx="186" cy="326" rx="98" ry="38" fill="#F8CB74"/>
+            <ellipse cx="92" cy="78" rx="66" ry="48" fill="#F8CB74"/>
+            <path d="M296 212 C262 240 244 262 236 282" fill="none" stroke="#8A0C14" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15"/>
+            <path d="M0 0 L-24 -14 L-24 14 Z" transform="translate(230 304) rotate(108)" fill="#8A0C14"/>
+            <path d="M290 170 L150 101" fill="none" stroke="#8A0C14" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15"/>
+            <path d="M0 0 L-24 -14 L-24 14 Z" transform="translate(128 89) rotate(206)" fill="#8A0C14"/>
+            <path d="M450 176 L384 182" fill="none" stroke="#3D0609" stroke-width="7" stroke-linecap="round"/>
+            <path d="M0 0 L-24 -14 L-24 14 Z" transform="translate(352 185) rotate(175)" fill="#3D0609"/>
+            <circle cx="450" cy="176" r="11" fill="#3D0609"/>
+            <circle cx="307" cy="175" r="9.5" fill="#3D0609" stroke="#FDF0DA" stroke-width="3"/>
+            <circle cx="335" cy="173" r="9.5" fill="#3D0609" stroke="#FDF0DA" stroke-width="3"/>
+            <circle cx="305" cy="200" r="9.5" fill="#3D0609" stroke="#FDF0DA" stroke-width="3"/>
+            <circle cx="336" cy="201" r="9.5" fill="#3D0609" stroke="#FDF0DA" stroke-width="3"/>
+            <circle cx="321" cy="187" r="9.5" fill="#3D0609" stroke="#FDF0DA" stroke-width="3"/>
+            <circle cx="126" cy="326" r="31" fill="#8A0C14" stroke="#8A0C14" stroke-width="5"/>
+            <text x="126" y="339" text-anchor="middle" font-size="37" font-weight="700" fill="#FFF6EA">A</text>
+            <circle cx="74" cy="76" r="31" fill="#8A0C14" stroke="#8A0C14" stroke-width="5"/>
+            <text x="74" y="89" text-anchor="middle" font-size="37" font-weight="700" fill="#FFF6EA">B</text>
+        </svg>
+        <figcaption>Both still open</figcaption>
+    </figure>
+    <figure>
+        <svg viewBox="0 0 500 376" role="img" aria-label="The team is on the upper path, close to site B">
+            {{ paths }}
+            <ellipse cx="92" cy="78" rx="66" ry="48" fill="#F8CB74"/>
+            <path d="M182 50 L152 58" fill="none" stroke="#8A0C14" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15"/>
+            <path d="M0 0 L-24 -14 L-24 14 Z" transform="translate(128 66) rotate(163)" fill="#8A0C14"/>
+            <path d="M404 92 C356 60 310 48 272 46" fill="none" stroke="#3D0609" stroke-width="7" stroke-linecap="round"/>
+            <path d="M0 0 L-24 -14 L-24 14 Z" transform="translate(244 45) rotate(181)" fill="#3D0609"/>
+            <circle cx="404" cy="92" r="11" fill="#3D0609"/>
+            <circle cx="199" cy="33" r="9.5" fill="#3D0609" stroke="#FDF0DA" stroke-width="3"/>
+            <circle cx="227" cy="31" r="9.5" fill="#3D0609" stroke="#FDF0DA" stroke-width="3"/>
+            <circle cx="197" cy="58" r="9.5" fill="#3D0609" stroke="#FDF0DA" stroke-width="3"/>
+            <circle cx="228" cy="59" r="9.5" fill="#3D0609" stroke="#FDF0DA" stroke-width="3"/>
+            <circle cx="213" cy="45" r="9.5" fill="#3D0609" stroke="#FDF0DA" stroke-width="3"/>
+            <circle cx="126" cy="326" r="31" fill="#FDF0DA" stroke="#B08E78" stroke-width="5"/>
+            <text x="126" y="339" text-anchor="middle" font-size="37" font-weight="700" fill="#6E4A40">A</text>
+            <circle cx="74" cy="76" r="31" fill="#8A0C14" stroke="#8A0C14" stroke-width="5"/>
+            <text x="74" y="89" text-anchor="middle" font-size="37" font-weight="700" fill="#FFF6EA">B</text>
+        </svg>
+        <figcaption>Already heading to B</figcaption>
+    </figure>
+</div>
+<p class="positions-note">The same team in three positions. Changing its objective matters most in the middle one.</p>

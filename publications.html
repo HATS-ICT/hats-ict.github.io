@@ -3,105 +3,37 @@ layout: default
 title: Publications
 ---
 
-<section class="py-16">
-    <div class="max-w-6xl mx-auto px-6">
-        {% assign publications_by_year = site.publications | sort: "date" | reverse | group_by_exp: "pub", "pub.year" %}
+{% assign visible_pubs = site.publications | where_exp: "p", "p.hide != true" | sort: "date" | reverse %}
+{% assign pubs_by_year = visible_pubs | group_by: "year" %}
 
-        <div class="flex gap-12">
-            <!-- Year Navigation (Left Side) -->
-            <nav class="hidden lg:block w-20 flex-shrink-0" aria-label="Publications by year">
-                <div class="sticky top-28">
-                    <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-stone-400 mb-4 text-right pr-4">Year</p>
-                    <ul class="space-y-2">
-                        {% for year_group in publications_by_year %}
-                        {% assign visible = year_group.items | where_exp: "p", "p.hide != true" %}
-                        {% if visible.size > 0 %}
-                        <li>
-                            <a href="#year-{{ year_group.name }}"
-                               class="year-link group flex items-center justify-end gap-2 pr-4 py-0.5 font-mono text-xs text-stone-400 hover:text-cardinal transition-colors"
-                               data-year="{{ year_group.name }}">
-                                <span class="year-text transition-all">{{ year_group.name }}</span>
-                                <span class="year-tick w-3 h-px bg-stone-300 group-hover:bg-cardinal group-hover:w-5 transition-all"></span>
-                            </a>
-                        </li>
-                        {% endif %}
-                        {% endfor %}
-                    </ul>
-                </div>
-            </nav>
-
-            <!-- Publications Content (Right Side) -->
-            <div class="flex-1 min-w-0">
-                {% for year_group in publications_by_year %}
-                {% assign visible = year_group.items | where_exp: "p", "p.hide != true" %}
-                {% if visible.size > 0 %}
-                <div id="year-{{ year_group.name }}" class="year-section mb-16 scroll-mt-24">
-                    {% capture count_label %}{{ visible.size }} {% if visible.size == 1 %}paper{% else %}papers{% endif %}{% endcapture %}
-                    {% capture year_title %}{{ year_group.name }}{% endcapture %}
-                    {% include section-heading.html title=year_title aside=count_label %}
-
-                    <div class="-mt-6">
-                        {% for pub in visible %}
-                        {% include pub-card.html pub=pub index=forloop.index show_abstract=true %}
-                        {% endfor %}
-                    </div>
-                </div>
-                {% endif %}
+<header class="masthead">
+    <div class="masthead__inner">
+        {% include site-nav.html %}
+        <div class="pubs-head">
+            <h1 class="page-title">Publications</h1>
+            <nav aria-label="Publications by year">
+                {% for year in pubs_by_year %}
+                <a href="#year-{{ year.name }}" class="pill">{{ year.name }}</a>
                 {% endfor %}
-            </div>
+            </nav>
         </div>
     </div>
-</section>
+</header>
 
-<style>
-    .year-link.active .year-text {
-        color: #990000;
-        font-weight: 500;
-    }
-    .year-link.active .year-tick {
-        width: 1.25rem;
-        background-color: #990000;
-    }
-</style>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const yearSections = document.querySelectorAll('.year-section');
-    const yearLinks = document.querySelectorAll('.year-link');
-
-    // Intersection Observer to highlight current year
-    const observerOptions = {
-        root: null,
-        rootMargin: '-20% 0px -70% 0px',
-        threshold: 0
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const year = entry.target.id.replace('year-', '');
-
-                yearLinks.forEach(link => link.classList.remove('active'));
-
-                const activeLink = document.querySelector(`.year-link[data-year="${year}"]`);
-                if (activeLink) {
-                    activeLink.classList.add('active');
-                }
-            }
-        });
-    }, observerOptions);
-
-    yearSections.forEach(section => observer.observe(section));
-
-    // Smooth scroll on click
-    yearLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetElement = document.querySelector(this.getAttribute('href'));
-            if (targetElement) {
-                targetElement.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
-    });
-});
-</script>
+<main id="main" class="pubs">
+    <div class="column">
+        {% for year in pubs_by_year %}
+        <section id="year-{{ year.name }}" class="pub-year">
+            <div class="pub-year__label">
+                <h2>{{ year.name }}</h2>
+                <p>{{ year.items.size }} {% if year.items.size == 1 %}paper{% else %}papers{% endif %}</p>
+            </div>
+            <div class="pub-year__list">
+                {% for pub in year.items %}
+                {% include pub-card.html pub=pub %}
+                {% endfor %}
+            </div>
+        </section>
+        {% endfor %}
+    </div>
+</main>
