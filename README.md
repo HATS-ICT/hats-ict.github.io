@@ -47,7 +47,7 @@ venue: "Conference Name"
 venueshort: "CONF"
 year: 2025
 date: 2025-01-01
-thumbnail: /assets/images/work/slug.webp  # or /assets/images/empty-paper.webp
+thumbnail: /assets/images/work/slug.webp  # empty-paper.webp shows no picture
 pdf: "https://..."
 arxiv: "https://arxiv.org/abs/..."
 code: "https://github.com/..."
@@ -55,6 +55,8 @@ dataset: "https://..."
 website: "https://..."
 slides: "https://..."
 video: "https://..."
+selected: true  # list under Selected Publications on the home page
+track: "Workshop Name"  # optional, replaces the text before "@" in venueshort there
 hide: false
 ---
 ```
@@ -72,4 +74,9 @@ Edit `_data/news.yml`:
 
 - People photos: `assets/images/people/`
 - Publication thumbnails: `assets/images/work/`
-- Default placeholder: `assets/images/empty-paper.webp`
+- Home page pictures: `assets/images/home/`
+- A person without a photo is shown with their initials
+
+## Home Page Floor Plan
+
+The people on the simulated school's floor plan are listed in `_data/school_people.yml`.

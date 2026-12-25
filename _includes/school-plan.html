@@ -1,0 +1,32 @@
+{% comment %}
+  Floor plan of the simulated school. Choosing a person zooms to where they are
+  and colors only what they can see. The people come from _data/school_people.yml.
+  Without JavaScript it shows everyone at once.
+  Usage: {% include school-plan.html %}
+{% endcomment %}
+<div class="plan" id="school-plan">
+    <div class="plan__people" role="group" aria-label="Choose a person" hidden>
+        <button type="button" class="pill" aria-pressed="true">Everyone</button>
+        {% for p in site.data.school_people %}
+        <button type="button" class="pill" aria-pressed="false"
+                data-where="{{ p.where | escape }}" data-doing="{{ p.doing | escape }}" data-quote="“{{ p.quote | escape }}”"
+                data-x="{{ p.center_x }}" data-y="{{ p.center_y }}" data-zoom="{{ p.zoom }}"
+                data-sees="{{ p.sees }}">{{ p.name }}</button>
+        {% endfor %}
+    </div>
+    <div class="plan__window">
+        <div class="plan__sheet">
+            <img src="{{ '/assets/images/home/school-plan-lines.webp' | relative_url }}" alt="" width="3200" height="1480" loading="lazy">
+            <img src="{{ '/assets/images/home/school-plan.webp' | relative_url }}" class="plan__seen" width="3200" height="1480" loading="lazy"
+                 alt="Floor plan of the simulated school. The building is a line drawing, with full color only where someone can see.">
+            {% for p in site.data.school_people %}
+            <span class="plan__dot" style="left: {{ p.x }}%; top: {{ p.y }}%" aria-hidden="true"></span>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="plan__caption" aria-live="polite">
+        <p class="plan__who"><strong>Six people in the same second of a simulated emergency</strong> <span class="muted">Full color marks what they can see.</span></p>
+        <p class="plan__quote"></p>
+    </div>
+</div>
+<script src="{{ '/assets/js/school-plan.js' | relative_url }}" defer></script>

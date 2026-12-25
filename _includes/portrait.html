@@ -1,0 +1,10 @@
+{% comment %}
+  Round portrait, or the person's initials when there is no photo.
+  Usage: {% include portrait.html person=person %}
+{% endcomment %}
+{% if include.person.photo %}
+<img src="{{ include.person.photo | relative_url }}" alt="{{ include.person.name }}" class="portrait"{% if include.lazy %} loading="lazy"{% endif %}>
+{% else %}
+{% assign name_parts = include.person.name | split: " " %}
+<div class="portrait portrait--initials" aria-hidden="true">{% for part in name_parts %}{{ part | slice: 0 }}{% endfor %}</div>
+{% endif %}

@@ -1,0 +1,22 @@
+{% comment %}
+  One entry under Selected Publications on the home page.
+  "Findings @ AAMAS 2027" is shown as "AAMAS 2027" with "Findings" below it.
+  Usage: {% include pub-selected.html pub=pub %}
+{% endcomment %}
+{% assign pub = include.pub %}
+{% assign venue_parts = pub.venueshort | split: " @ " %}
+{% if venue_parts.size > 1 %}
+    {% assign venue_name = venue_parts | last %}
+    {% assign venue_track = pub.track | default: venue_parts[0] %}
+{% else %}
+    {% capture venue_name %}{{ pub.venueshort }} {{ pub.year }}{% endcapture %}
+    {% assign venue_track = pub.track %}
+{% endif %}
+<article>
+    <p class="selected__venue">{{ venue_name }}{% if venue_track %} <span>{{ venue_track }}</span>{% endif %}</p>
+    <div class="selected__paper">
+        <h3 class="pub-title">{{ pub.title }}</h3>
+        <p class="muted">{{ pub.authors }}</p>
+        {% include pub-links.html pub=pub %}
+    </div>
+</article>

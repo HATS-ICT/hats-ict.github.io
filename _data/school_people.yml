@@ -1,0 +1,71 @@
+# People in the simulated school on the home page.
+# x, y      where the person stands, in percent of the floor plan
+# center    what the view moves to, in percent
+# zoom      how far it zooms in
+# sees      the part of the plan the person can see (CSS clip-path)
+
+- name: Camila
+  where: Camila, cafeteria
+  doing: Unaware
+  quote: "Hey, glad to join you! How’s your lunch going?"
+  x: 90.6
+  y: 72.4
+  center_x: 90.8
+  center_y: 54
+  zoom: 1.8
+  sees: "polygon(83.33% 24.61%, 98.44% 24.61%, 98.44% 78.03%, 83.33% 78.03%)"
+
+- name: Zachary
+  where: Zachary, gym lobby
+  doing: Leaves with a group
+  quote: "Several people heard bangs and a scream, so I’m leaving with the group rather than waiting …"
+  x: 7.4
+  y: 52.8
+  center_x: 17
+  center_y: 50
+  zoom: 1.55
+  sees: "polygon(1.44% 42.86%, 10.11% 42.86%, 14.89% 11.52%, 18.56% 13.45%, 14.33% 42.86%, 27.78% 42.86%, 27.78% 47.42%, 33.33% 47.78%, 33.33% 56.42%, 15.44% 56.42%, 15.44% 89.8%, 12.56% 84.99%, 8.33% 58.46%, 1.44% 56.42%)"
+
+- name: Jose
+  where: Jose, Room 102
+  doing: Hides in the dark
+  quote: "I’m staying hidden and turning off the lights so I’m harder to see."
+  x: 31
+  y: 64
+  center_x: 33
+  center_y: 62
+  zoom: 3
+  sees: "polygon(30.17% 56.66%, 35.67% 56.66%, 35.67% 67.47%, 30.17% 67.47%)"
+
+- name: Christopher
+  where: Christopher, Room 111
+  doing: Hides
+  quote: "The shots and scream sound close …"
+  x: 43.9
+  y: 64
+  center_x: 45.8
+  center_y: 62
+  zoom: 3
+  sees: "polygon(43.06% 56.66%, 48.56% 56.66%, 48.56% 67.47%, 43.06% 67.47%)"
+
+- name: Emma
+  where: Emma, Wing B, deaf
+  doing: Leaves with three others
+  quote: "People are leaving this way, and I need to get out while staying low …"
+  x: 54.3
+  y: 60
+  center_x: 53.1
+  center_y: 62
+  zoom: 3
+  sees: "polygon(50.33% 56.66%, 55.89% 56.66%, 55.89% 67.47%, 50.33% 67.47%)"
+
+- name: Daniel
+  where: Daniel, Room 114
+  doing: Leads his class out
+  quote: "Stay low and quiet. Follow me together to the Wing B exit …"
+  x: 51.6
+  y: 69.7
+  center_x: 53.1
+  center_y: 72.5
+  zoom: 3
+  sees: "polygon(50.33% 66.99%, 55.89% 66.99%, 55.89% 78.03%, 50.33% 78.03%)"

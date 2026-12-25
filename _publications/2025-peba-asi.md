@@ -5,13 +5,14 @@ venue: "Proceedings of the 2025 Conference on Empirical Methods in Natural Langu
 venueshort: "EMNLP"
 year: 2025
 date: 2025-11-01
-thumbnail: /assets/images/work/peba-asi.webp
+thumbnail: /assets/images/work/peba-asi-thumb.webp
 pdf: "https://aclanthology.org/2025.emnlp-main.1562.pdf"
 arxiv: "https://arxiv.org/abs/2509.16457"
 code: "https://github.com/HATS-ICT/PersonaEvolve"
 website: /peba-asi/
 slides: 
 video: 
+selected: true
 hide: false
 ---
 
