@@ -1,0 +1,23 @@
+{% comment %}
+  Tells search engines what the lab is and which other profiles belong to it.
+  Usage: {% include lab-schema.html %}
+{% endcomment %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchOrganization",
+  "name": "{{ site.lab_full_name }} (HATS) Lab",
+  "alternateName": ["HATS Lab", "HATS-ICT"],
+  "url": "{{ '/' | absolute_url }}",
+  "email": "{{ site.email }}",
+  "parentOrganization": {
+    "@type": "Organization",
+    "name": "{{ site.institution }}",
+    "url": "https://ict.usc.edu/"
+  },
+  "sameAs": [
+    "https://ict.usc.edu/research/labs-groups/human-inspired-adaptive-teaming-systems-hats/",
+    "https://github.com/HATS-ICT"
+  ]
+}
+</script>
