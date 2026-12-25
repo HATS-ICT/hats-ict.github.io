@@ -1,6 +1,8 @@
 ---
 layout: default
 title: Publications
+permalink: /publications
+description: Papers from the HATS Lab at USC ICT on team coordination, multi-agent learning, language agents and simulation, including work with Counter-Strike 2.
 ---
 
 {% assign visible_pubs = site.publications | where_exp: "p", "p.hide != true" | sort: "date" | reverse %}
