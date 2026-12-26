@@ -24,10 +24,10 @@
 
         buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
         sheet.style.setProperty('--zoom', zoom);
+        sheet.style.setProperty('--dot', 0.6 * Math.sqrt(zoom));
         sheet.style.transform = `translate(${shift(Number(data.x) || 50, zoom)}%, ${shift(Number(data.y) || 50, zoom)}%) scale(${zoom})`;
         seen.style.clipPath = data.sees || 'none';
         dots.forEach((dot, i) => {
-            dot.style.width = `${1.25 / Math.sqrt(zoom)}%`;
             dot.style.opacity = index === 0 || index === i + 1 ? 1 : 0;
         });
 

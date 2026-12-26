@@ -1,71 +1,72 @@
-# People in the simulated school on the home page.
+# People in the simulated school on the home page, from Figure 2 of the BERSim
+# demonstration paper.
 # x, y      where the person stands, in percent of the floor plan
 # center    what the view moves to, in percent
 # zoom      how far it zooms in
 # sees      the part of the plan the person can see (CSS clip-path)
 
-- name: Camila
-  where: Camila, cafeteria
-  doing: Unaware
-  quote: "Hey, glad to join you! How’s your lunch going?"
-  x: 90.6
-  y: 72.4
-  center_x: 90.8
-  center_y: 54
-  zoom: 1.8
-  sees: "polygon(83.33% 24.61%, 98.44% 24.61%, 98.44% 78.03%, 83.33% 78.03%)"
+- name: Audrey
+  where: Audrey, main hall, deaf
+  doing: Walks to lunch, unaware
+  quote: "I’m heading to the cafeteria to meet my friends for lunch."
+  x: 26.5
+  y: 45.58
+  center_x: 16
+  center_y: 51
+  zoom: 2.7
+  sees: "polygon(1.57% 45.03%, 12.59% 43.13%, 27.25% 43.13%, 27.31% 54.01%, 27.75% 56.19%, 22.66% 56.19%, 22.66% 58.50%, 15.42% 58.50%, 15.29% 58.50%, 1.89% 58.50%, 1.70% 56.19%, 1.70% 55.10%, 5.92% 52.11%, 5.92% 51.29%, 1.57% 51.29%)"
 
-- name: Zachary
-  where: Zachary, gym lobby
-  doing: Leaves with a group
-  quote: "Several people heard bangs and a scream, so I’m leaving with the group rather than waiting …"
-  x: 7.4
-  y: 52.8
-  center_x: 17
-  center_y: 50
-  zoom: 1.55
-  sees: "polygon(1.44% 42.86%, 10.11% 42.86%, 14.89% 11.52%, 18.56% 13.45%, 14.33% 42.86%, 27.78% 42.86%, 27.78% 47.42%, 33.33% 47.78%, 33.33% 56.42%, 15.44% 56.42%, 15.44% 89.8%, 12.56% 84.99%, 8.33% 58.46%, 1.44% 56.42%)"
-
-- name: Jose
-  where: Jose, Room 102
-  doing: Hides in the dark
-  quote: "I’m staying hidden and turning off the lights so I’m harder to see."
-  x: 31
-  y: 64
-  center_x: 33
+- name: Isaiah
+  where: Isaiah, Room 101
+  doing: Helps Zoe to evacuate
+  quote: "There’s a way out, and I’m not leaving Zoe behind."
+  x: 26.4
+  y: 62.53
+  center_x: 28.5
   center_y: 62
   zoom: 3
-  sees: "polygon(30.17% 56.66%, 35.67% 56.66%, 35.67% 67.47%, 30.17% 67.47%)"
+  sees: "polygon(22.91% 56.73%, 27.12% 56.73%, 27.19% 58.78%, 28.13% 58.78%, 28.32% 58.37%, 30.08% 58.50%, 31.03% 58.50%, 31.47% 58.23%, 35.43% 57.69%, 35.43% 60.41%, 31.03% 60.41%, 30.08% 60.00%, 29.14% 61.50%, 28.51% 61.90%, 28.13% 61.22%, 28.13% 66.94%, 22.91% 66.94%)"
 
-- name: Christopher
-  where: Christopher, Room 111
+- name: Cole
+  where: Cole, main hall
+  doing: Leads others to an exit
+  quote: "I can get out this way, and I’m not leaving these people without me."
+  x: 35.74
+  y: 54.61
+  center_x: 31
+  center_y: 55
+  zoom: 1.6
+  sees: "polygon(1.57% 52.79%, 27.44% 54.15%, 38.51% 51.97%, 42.92% 52.11%, 42.92% 53.74%, 46.63% 53.74%, 46.63% 52.11%, 59.16% 52.11%, 59.16% 53.74%, 61.36% 53.74%, 61.36% 58.50%, 56.01% 58.50%, 56.01% 56.19%, 42.92% 56.19%, 42.92% 58.50%, 35.75% 58.50%, 35.75% 56.19%, 22.66% 56.19%, 22.66% 58.50%, 15.42% 58.50%, 15.42% 56.19%, 1.70% 56.19%, 1.70% 55.10%, 2.89% 54.15%, 1.57% 53.33%)"
+
+- name: Vikram
+  where: Vikram, Room 111, teacher
+  doing: Goes to lock the door
+  quote: "I’m locking us in and keeping the room dark and quiet instead of sending anyone into the hall."
+  x: 47.23
+  y: 59.02
+  center_x: 40.5
+  center_y: 66
+  zoom: 3
+  sees: "polygon(43.23% 56.87%, 47.39% 56.87%, 47.64% 58.78%, 48.40% 58.78%, 48.40% 66.94%, 43.23% 66.94%, 35.62% 77.69%, 32.47% 77.69%, 32.47% 73.88%, 34.36% 72.79%, 35.43% 72.79%, 35.62% 66.94%, 35.62% 63.54%, 30.46% 63.54%, 30.46% 62.59%, 32.28% 60.54%, 35.43% 59.86%, 43.23% 59.05%)"
+
+- name: Arjun
+  where: Arjun, kitchen
+  doing: Cooks, unaware
+  quote: "Nothing I’ve heard suggests anyone is in danger, and I need to keep cooking."
+  x: 88.3
+  y: 28.46
+  center_x: 88
+  center_y: 36
+  zoom: 3
+  sees: "polygon(83.64% 26.94%, 87.35% 25.31%, 89.68% 25.31%, 90.12% 27.76%, 91.19% 28.84%, 91.38% 33.61%, 92.83% 33.74%, 92.83% 36.05%, 86.66% 36.19%, 83.76% 44.63%, 83.64% 44.63%)"
+
+- name: Alyssa
+  where: Alyssa, Room 123
   doing: Hides
-  quote: "The shots and scream sound close …"
-  x: 43.9
-  y: 64
-  center_x: 45.8
-  center_y: 62
-  zoom: 3
-  sees: "polygon(43.06% 56.66%, 48.56% 56.66%, 48.56% 67.47%, 43.06% 67.47%)"
-
-- name: Emma
-  where: Emma, Wing B, deaf
-  doing: Leaves with three others
-  quote: "People are leaving this way, and I need to get out while staying low …"
-  x: 54.3
-  y: 60
-  center_x: 53.1
-  center_y: 62
-  zoom: 3
-  sees: "polygon(50.33% 56.66%, 55.89% 56.66%, 55.89% 67.47%, 50.33% 67.47%)"
-
-- name: Daniel
-  where: Daniel, Room 114
-  doing: Leads his class out
-  quote: "Stay low and quiet. Follow me together to the Wing B exit …"
-  x: 51.6
-  y: 69.7
-  center_x: 53.1
-  center_y: 72.5
-  zoom: 3
-  sees: "polygon(50.33% 66.99%, 55.89% 66.99%, 55.89% 78.03%, 50.33% 78.03%)"
+  quote: "I’ll stay quiet, get out of sight, and follow my teacher’s instruction instead of trusting voices in the hallway."
+  x: 64.22
+  y: 74.75
+  center_x: 56.5
+  center_y: 76
+  zoom: 2.7
+  sees: "polygon(63.44% 67.76%, 67.46% 67.76%, 67.72% 69.52%, 68.60% 72.11%, 68.60% 77.69%, 63.44% 77.69%, 55.88% 83.27%, 55.70% 83.27%, 48.58% 86.67%, 48.58% 85.85%, 51.42% 83.95%, 55.70% 81.22%, 55.70% 77.69%, 50.47% 77.69%, 50.47% 74.15%, 46.26% 74.15%, 46.26% 76.19%, 45.94% 77.69%, 43.23% 77.69%, 43.23% 69.12%, 44.05% 69.12%, 46.26% 74.15%, 50.47% 74.15%, 50.47% 72.11%, 51.35% 71.84%, 51.35% 69.12%, 55.70% 69.12%)"
