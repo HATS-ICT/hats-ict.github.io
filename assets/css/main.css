@@ -629,6 +629,12 @@ button:focus-visible {
     letter-spacing: -0.012em;
 }
 
+.support .plan__credit {
+    margin-top: 8px;
+    font-size: 17px;
+    color: var(--muted);
+}
+
 /* ---------- Publications ---------- */
 
 .pub-title {
