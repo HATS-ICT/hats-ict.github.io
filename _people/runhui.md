@@ -9,5 +9,6 @@ google_scholar:
 website: 
 hide: false
 bio: >
+  Tactics Generation
 ---
 

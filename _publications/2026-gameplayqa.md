@@ -6,7 +6,7 @@ venueshort: "ACL"
 year: 2026
 date: 2026-03-20
 thumbnail: /assets/images/work/gameplayqa-thumb.webp
-pdf: "https://arxiv.org/pdf/2603.24329"
+pdf: "https://aclanthology.org/2026.acl-long.1585.pdf"
 arxiv: "https://arxiv.org/abs/2603.24329"
 code: "https://github.com/HATS-ICT/GameplayQA"
 dataset: "https://huggingface.co/datasets/wangyz1999/GameplayQA"
