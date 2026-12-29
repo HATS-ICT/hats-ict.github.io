@@ -8,6 +8,10 @@ baseurl: ""
 # Google Analytics
 google_analytics: G-B1XBZCE85Z
 
+# Google Search Console: proves that the lab owns this site. Keep the code.
+webmaster_verifications:
+  google: mVX5lE3dtM8TMXD2enhWmVLkvMW_ByY5nSjxV6NZKmA
+
 # Build settings
 markdown: kramdown
 theme: minima
