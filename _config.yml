@@ -45,6 +45,11 @@ defaults:
       type: "publications"
     values:
       layout: null
+  # Proves to Google Search Console that the lab owns this site. Keep the file.
+  - scope:
+      path: "googlee9a8efef0a2551d4.html"
+    values:
+      sitemap: false
 
 # Navigation
 navigation:
